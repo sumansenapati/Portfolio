@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#04070D',panel:'#0B1220',ab:'#3B82F6',av:'#A855F7',ap:'#F472B6',mist:'#E6EBF5'},fontFamily:{display:['Sora','sans-serif'],sans:['"IBM Plex Sans"','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+body{background:#04070D;color:#E6EBF5;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:#A855F7;color:#fff}
+.grad-text{background:linear-gradient(100deg,#60A5FA 0%,#A855F7 45%,#F472B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,235,245,.08)}
+.gborder{position:relative;isolation:isolate}
+.gborder::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(59,130,246,.7),rgba(168,85,247,.15) 40%,rgba(244,114,182,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.3;transition:opacity .5s}
+.gborder:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(244,114,182,.15),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.spot:hover::after{opacity:1}
+.grid-bg{background-image:linear-gradient(rgba(230,235,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,235,245,.035) 1px,transparent 1px);background-size:64px 64px}
+.js .reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split-word>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
+.split.in .split-word>span{transform:none}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:9999px;transform:translate3d(-100px,-100px,0)}
+#cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#E6EBF5}
+#cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(230,235,245,.35);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:flex;align-items:center;justify-content:center;font:600 10px Sora;letter-spacing:.08em;color:#04070D}
+#cursor-ring.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:linear-gradient(135deg,#3B82F6,#A855F7,#F472B6);border-color:transparent}
+#cursor-ring.hov{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:rgba(244,114,182,.8);background:rgba(244,114,182,.08)}
+@media (hover:none),(pointer:coarse){#cursor-dot,#cursor-ring{display:none}}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.035;mix-blend-mode:overlay}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s}
+.btn-shine:hover::after{left:140%}
+.link-u{background:linear-gradient(90deg,#A855F7,#F472B6) left bottom/0 1px no-repeat;transition:background-size .4s}
+.link-u:hover{background-size:100% 1px}
+.toc-link.active{color:#E6EBF5}
+.toc-link.active .toc-bar{width:28px;background:linear-gradient(90deg,#3B82F6,#F472B6)}
+@keyframes ping2{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.hot-ping{animation:ping2 1.8s cubic-bezier(0,0,.2,1) infinite}
+.hot.open .hot-tip{opacity:1;transform:translateY(0);pointer-events:auto}
+.hot.open .hot-btn{background:#E6EBF5;color:#04070D}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.bump{animation:bump .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes itemin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.cart-item{animation:itemin .45s cubic-bezier(.2,.7,.2,1)}
+.add-btn.added{background:#34D399;color:#04070D;border-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none;filter:none}.split-word>span{transform:none}}
+</style>
+</head>
+<body class="overflow-x-hidden">
+<div id="cursor-dot"></div><div id="cursor-ring"></div>
+<div class="fixed inset-0 noise pointer-events-none z-[90]"></div>
+<div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-[95] bg-gradient-to-r from-ab via-av to-ap"></div>
+
+<header id="header" class="fixed top-4 inset-x-0 z-[80] px-4 transition-transform duration-500">
+  <nav class="glass mx-auto max-w-6xl rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3" data-magnetic><span class="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-ab via-av to-ap font-display font-bold text-sm text-white">SS</span><span class="hidden sm:block font-display font-semibold tracking-tight">Suman Senapati</span></a>
+    <ul class="hidden md:flex items-center gap-1 text-sm text-mist/70">
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Home</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Work</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full bg-white/[.07] text-mist">Case Study</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">About</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Services</a></li>
+    </ul>
+    <div class="flex items-center gap-2"><a href="#" data-magnetic class="btn-shine hidden sm:inline-flex items-center gap-2 rounded-full bg-mist text-ink px-5 py-2.5 text-sm font-semibold">Hire me <i class="fa-solid fa-arrow-right text-xs -rotate-45"></i></a><button id="menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/5 grid place-items-center" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button></div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden glass mx-auto max-w-6xl mt-2 rounded-3xl p-4"><a href="#" class="block px-4 py-3 rounded-xl">Home</a><a href="#" class="block px-4 py-3 rounded-xl">Work</a><a href="#" class="block px-4 py-3 rounded-xl bg-white/5">Case Study</a><a href="#" class="block px-4 py-3 rounded-xl">About</a><a href="#" class="block px-4 py-3 rounded-xl">Services</a></div>
+</header>
+
+<main id="main">
+<section id="cs-hero" class="relative pt-40 pb-10 overflow-hidden">
+  <div class="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]"></div>
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full bg-gradient-to-r from-ap/25 via-av/20 to-amber-400/10 blur-[150px]"></div>
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="reveal flex items-center gap-2 text-sm text-mist/50"><a href="#" class="hover:text-mist transition">Work</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-mist">Food911</span><span class="ml-3 px-2.5 py-1 rounded-full bg-ap/15 text-ap text-xs">Food ordering</span></div>
+    <h1 data-split class="split mt-6 font-display font-semibold tracking-[-0.045em] leading-[0.95] text-5xl sm:text-7xl lg:text-[96px] max-w-5xl">From fresh produce to dinner, <span class="grad-text">one cart.</span></h1>
+    <p class="reveal mt-7 max-w-2xl text-lg text-mist/60">Food911 is an all-in-one food ordering app for users of all ages. Its signature feature is a unified cart: raw vegetables, groceries and fully prepared meals, all in a single order.</p>
+    <dl class="reveal mt-12 grid grid-cols-2 md:grid-cols-4 gap-px rounded-3xl overflow-hidden bg-white/5 border border-white/5">
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Role</dt><dd class="mt-2 font-display font-semibold">UI/UX Designer</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Scope</dt><dd class="mt-2 font-display font-semibold">100+ screens</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Approach</dt><dd class="mt-2 font-display font-semibold">Mobile-first</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Platforms</dt><dd class="mt-2 font-display font-semibold">Mobile + Web</dd></div>
+    </dl>
+  </div>
+  <div class="relative mx-auto max-w-7xl px-6 mt-16 [perspective:1600px]">
+    <div id="hero-shot" class="relative rounded-[32px] p-2 glass gborder origin-top will-change-transform [transform:rotateX(22deg)_scale(.94)]">
+      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b9afd3e947_af56b3c05095b436.png" alt="Food911 mobile app" class="w-full h-[280px] sm:h-[460px] lg:h-[640px] object-cover rounded-[26px]">
+      <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-ap/30 blur-[60px] -z-10"></div>
+    </div>
+  </div>
+</section>
+
+<div id="cs-body" class="relative mx-auto max-w-7xl px-6 py-24 grid lg:grid-cols-12 gap-12">
+  <aside id="toc" class="hidden lg:block lg:col-span-3">
+    <div class="sticky top-32">
+      <p class="text-[11px] uppercase tracking-[.3em] text-mist/40 mb-5">Chapters</p>
+      <nav class="space-y-3 text-sm text-mist/45">
+        <a href="#overview" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Overview</a>
+        <a href="#challenge" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>The challenge</a>
+        <a href="#role" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>My role</a>
+        <a href="#process" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Process</a>
+        <a href="#cart" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>The unified cart</a>
+        <a href="#anatomy" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Anatomy</a>
+        <a href="#web" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Mobile → Web</a>
+        <a href="#decisions" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Key decisions</a>
+        <a href="#outcome" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Outcome</a>
+      </nav>
+      <div class="mt-10 glass rounded-2xl p-5">
+        <p class="text-xs text-mist/50">Reading progress</p>
+        <div class="mt-3 h-1 rounded-full bg-white/10 overflow-hidden"><div id="read-bar" class="h-full w-0 bg-gradient-to-r from-ab via-av to-ap"></div></div>
+        <p class="mt-3 text-xs text-mist/40"><i class="fa-regular fa-clock mr-1"></i>5 min read</p>
+      </div>
+    </div>
+  </aside>
+
+  <article class="lg:col-span-9 space-y-32">
+    <section id="overview" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">01 — Overview</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Versatility and convenience, in a single order.</h2>
+      <p class="reveal mt-6 text-mist/60 text-lg max-w-3xl leading-relaxed">Taking a mobile-first approach, our team crafted more than 100 screens for the app, with usability and efficiency first. I worked across UI, UX and interaction design for both the mobile and web experiences.</p>
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="reveal glass gborder rounded-3xl p-6"><div class="font-display text-4xl font-semibold"><span data-count="100">0</span><span class="grad-text">+</span></div><p class="mt-2 text-sm text-mist/50">Screens crafted</p></div>
+        <div class="reveal glass gborder rounded-3xl p-6 [transition-delay:.08s]"><div class="font-display text-4xl font-semibold"><span data-count="1">0</span></div><p class="mt-2 text-sm text-mist/50">Unified cart</p></div>
+        <div class="reveal glass gborder rounded-3xl p-6 [transition-delay:.16s]"><div class="font-display text-4xl font-semibold"><span data-count="2">0</span></div><p class="mt-2 text-sm text-mist/50">Platforms: mobile &amp; web</p></div>
+        <div class="reveal glass gborder rounded-3xl p-6 [transition-delay:.24s]"><div class="font-display text-4xl font-semibold grad-text">All</div><p class="mt-2 text-sm text-mist/50">Ages, one experience</p></div>
+      </div>
+    </section>
+
+    <section id="challenge" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">02 — The challenge</p>
+      <h2 data-split class="split mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Groceries and meals <span class="grad-text">don’t usually mix.</span></h2>
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
+        <div class="reveal spot gborder glass relative rounded-3xl p-7"><span class="w-12 h-12 rounded-2xl bg-emerald-400/15 text-emerald-300 grid place-items-center"><i class="fa-solid fa-carrot"></i></span><h3 class="mt-6 font-display text-xl font-semibold">Very different items</h3><p class="mt-2 text-sm text-mist/55">Raw vegetables by weight, packaged groceries and cooked meals all behave differently.</p></div>
+        <div class="reveal spot gborder glass relative rounded-3xl p-7 [transition-delay:.1s]"><span class="w-12 h-12 rounded-2xl bg-av/15 text-av grid place-items-center"><i class="fa-solid fa-people-roof"></i></span><h3 class="mt-6 font-display text-xl font-semibold">Users of all ages</h3><p class="mt-2 text-sm text-mist/55">The interface had to be easy for first-time and less tech-savvy users.</p></div>
+        <div class="reveal spot gborder glass relative rounded-3xl p-7 [transition-delay:.2s]"><span class="w-12 h-12 rounded-2xl bg-ap/15 text-ap grid place-items-center"><i class="fa-solid fa-cart-shopping"></i></span><h3 class="mt-6 font-display text-xl font-semibold">One cart, no confusion</h3><p class="mt-2 text-sm text-mist/55">Mixing everything in one order must still feel simple at checkout.</p></div>
+      </div>
+      <blockquote class="reveal mt-12 border-l-2 border-ap pl-6 font-display text-xl md:text-2xl text-mist/80 max-w-3xl leading-snug">“How might we let anyone order tonight’s dinner and this week’s vegetables in one go, without it ever feeling complicated?”</blockquote>
+    </section>
+
+    <section id="role" data-chapter class="grid md:grid-cols-5 gap-10">
+      <div class="md:col-span-2">
+        <p class="reveal text-xs uppercase tracking-[.3em] text-ab">03 — My role</p>
+        <h2 class="reveal mt-4 font-display text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight">UI/UX designer in a product team.</h2>
+      </div>
+      <ul class="md:col-span-3 space-y-3">
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition"><i class="fa-solid fa-heart text-ap mt-1"></i><div><p class="font-semibold">Empathy mapping</p><p class="text-sm text-mist/55 mt-1">Understood how different ages shop for food and meals.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.06s]"><i class="fa-solid fa-mobile-screen text-ab mt-1"></i><div><p class="font-semibold">Mobile-first UI</p><p class="text-sm text-mist/55 mt-1">Designed the core experience for the phone first.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.12s]"><i class="fa-solid fa-hand-pointer text-av mt-1"></i><div><p class="font-semibold">Interaction design &amp; prototyping</p><p class="text-sm text-mist/55 mt-1">Cart, quantity and checkout interactions, all prototyped.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.18s]"><i class="fa-solid fa-display text-ap mt-1"></i><div><p class="font-semibold">Responsive web UI</p><p class="text-sm text-mist/55 mt-1">Scaled the system up to a full web experience.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="process" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">04 — Process</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Start small, then scale up.</h2>
+      <div class="mt-12 relative">
+        <div class="hidden md:block absolute top-7 left-0 right-0 h-px bg-white/10"></div>
+        <div id="phase-line" class="hidden md:block absolute top-7 left-0 h-px w-0 bg-gradient-to-r from-ab via-av to-ap transition-all duration-[1.6s]"></div>
+        <ol class="grid md:grid-cols-5 gap-6">
+          <li class="reveal"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">01</span><h3 class="mt-5 font-display font-semibold">Empathise</h3><p class="mt-2 text-sm text-mist/55">Empathy maps across age groups.</p></li>
+          <li class="reveal [transition-delay:.1s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">02</span><h3 class="mt-5 font-display font-semibold">Cart model</h3><p class="mt-2 text-sm text-mist/55">One cart for every item type.</p></li>
+          <li class="reveal [transition-delay:.2s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">03</span><h3 class="mt-5 font-display font-semibold">Mobile-first</h3><p class="mt-2 text-sm text-mist/55">Core flows designed for the phone.</p></li>
+          <li class="reveal [transition-delay:.3s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">04</span><h3 class="mt-5 font-display font-semibold">Prototype</h3><p class="mt-2 text-sm text-mist/55">Interactions tested in prototypes.</p></li>
+          <li class="reveal [transition-delay:.4s]"><span class="relative z-10 w-14 h-14 rounded-2xl bg-gradient-to-br from-ab via-av to-ap grid place-items-center font-display text-sm">05</span><h3 class="mt-5 font-display font-semibold">Scale to web</h3><p class="mt-2 text-sm text-mist/55">100+ screens across mobile and web.</p></li>
+        </ol>
+      </div>
+      <figure class="reveal mt-16 glass gborder rounded-[28px] p-2 overflow-hidden">
+        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_4ecfba788d_f29a3b889abc8550.png" alt="Food911 unified cart flow" class="w-full h-[280px] md:h-[520px] object-cover rounded-[22px]">
+        <figcaption class="px-4 py-4 text-sm text-mist/50 flex items-center gap-2"><i class="fa-solid fa-diagram-project text-ap"></i>The unified cart flow: browse any category, add to one cart, check out once.</figcaption>
+      </figure>
+    </section>
+
+    <section id="cart" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">05 — The unified cart</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Try it: build one order.</h2>
+      <p class="reveal mt-4 text-mist/55">Add items from any category and watch them land in the same cart, neatly grouped.</p>
+      <div class="reveal mt-10 grid lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 grid sm:grid-cols-3 gap-4 [&>div>p:nth-of-type(3)]:mb-6">
+          <div class="glass gborder rounded-3xl p-5 flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-400/15 text-emerald-300 grid place-items-center text-lg"><i class="fa-solid fa-carrot"></i></span>
+            <p class="mt-4 text-[11px] uppercase tracking-widest text-mist/40">Fresh</p>
+            <p class="mt-1 font-display font-semibold">Vegetables</p>
+            <p class="text-xs text-mist/50 mt-1">Tomatoes, 1 kg</p>
+            <button class="add-btn mt-auto h-11 rounded-xl border border-white/15 text-sm font-medium transition hover:bg-white/5" data-item="Tomatoes · 1 kg" data-cat="Fresh" data-icon="fa-carrot" data-color="text-emerald-300"><i class="fa-solid fa-plus mr-1.5"></i>Add</button>
+          </div>
+          <div class="glass gborder rounded-3xl p-5 flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 grid place-items-center text-lg"><i class="fa-solid fa-basket-shopping"></i></span>
+            <p class="mt-4 text-[11px] uppercase tracking-widest text-mist/40">Grocery</p>
+            <p class="mt-1 font-display font-semibold">Pantry</p>
+            <p class="text-xs text-mist/50 mt-1">Basmati rice, 5 kg</p>
+            <button class="add-btn mt-auto h-11 rounded-xl border border-white/15 text-sm font-medium transition hover:bg-white/5" data-item="Basmati rice · 5 kg" data-cat="Grocery" data-icon="fa-basket-shopping" data-color="text-amber-300"><i class="fa-solid fa-plus mr-1.5"></i>Add</button>
+          </div>
+          <div class="glass gborder rounded-3xl p-5 flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-ap/15 text-ap grid place-items-center text-lg"><i class="fa-solid fa-bowl-food"></i></span>
+            <p class="mt-4 text-[11px] uppercase tracking-widest text-mist/40">Ready meals</p>
+            <p class="mt-1 font-display font-semibold">Dinner</p>
+            <p class="text-xs text-mist/50 mt-1">Paneer biryani</p>
+            <button class="add-btn mt-auto h-11 rounded-xl border border-white/15 text-sm font-medium transition hover:bg-white/5" data-item="Paneer biryani" data-cat="Ready meal" data-icon="fa-bowl-food" data-color="text-ap"><i class="fa-solid fa-plus mr-1.5"></i>Add</button>
+          </div>
+        </div>
+        <div class="lg:col-span-2 glass gborder rounded-3xl p-6 flex flex-col min-h-[300px]">
+          <div class="flex items-center justify-between">
+            <p class="font-display font-semibold text-lg">Your cart</p>
+            <span id="cart-badge" class="relative w-11 h-11 rounded-full bg-gradient-to-br from-ab via-av to-ap grid place-items-center"><i class="fa-solid fa-cart-shopping"></i><span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-mist text-ink text-[11px] font-bold grid place-items-center">0</span></span>
+          </div>
+          <ul id="cart-list" class="mt-5 space-y-2 flex-1">
+            <li id="cart-empty" class="text-sm text-mist/40 py-8 text-center border border-dashed border-white/10 rounded-2xl">Add something from any category</li>
+          </ul>
+          <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-sm"><span class="text-mist/50">One order · one delivery</span><button id="cart-reset" class="text-xs text-mist/50 hover:text-mist transition">Reset</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anatomy" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">06 — Anatomy</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Easy for every age.</h2>
+      <div class="reveal mt-10 relative rounded-[28px] glass gborder p-2">
+        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b9afd3e947_af56b3c05095b436.png" alt="Food911 app anatomy" class="w-full h-[320px] md:h-[560px] object-cover rounded-[22px] brightness-75">
+        <div class="hot absolute top-[30%] left-[26%]"><span class="hot-ping absolute inset-0 rounded-full bg-emerald-400/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-emerald-500 text-white font-display text-sm font-semibold grid place-items-center transition">1</button><div class="hot-tip absolute left-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Visual categories</p><p class="mt-1 text-mist/60 text-xs">Large, image-led categories, so users recognise rather than read.</p></div></div>
+        <div class="hot absolute top-[58%] left-[46%]"><span class="hot-ping absolute inset-0 rounded-full bg-av/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-av text-white font-display text-sm font-semibold grid place-items-center transition">2</button><div class="hot-tip absolute left-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Smart quantity controls</p><p class="mt-1 text-mist/60 text-xs">Weight for produce, units for groceries and portions for meals, all in one familiar control.</p></div></div>
+        <div class="hot absolute top-[34%] right-[20%]"><span class="hot-ping absolute inset-0 rounded-full bg-ap/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-ap text-white font-display text-sm font-semibold grid place-items-center transition">3</button><div class="hot-tip absolute right-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Grouped cart</p><p class="mt-1 text-mist/60 text-xs">Items are grouped by type inside one cart, which makes it clear without being split.</p></div></div>
+      </div>
+    </section>
+
+    <section id="web" data-chapter class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="reveal text-xs uppercase tracking-[.3em] text-ab">07 — Mobile → Web</p>
+        <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight">Designed small. Scaled up.</h2>
+        <p class="reveal mt-5 text-mist/60">Starting mobile-first kept every screen focused. The web UI then used the extra space for browsing and bigger baskets, without changing how anything works.</p>
+        <div class="reveal mt-8 flex items-center gap-3 text-sm">
+          <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10"><i class="fa-solid fa-mobile-screen mr-2 text-ap"></i>Mobile UI</span>
+          <i class="fa-solid fa-arrow-right text-mist/30"></i>
+          <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10"><i class="fa-solid fa-display mr-2 text-ab"></i>Web UI</span>
+        </div>
+      </div>
+      <figure class="reveal glass gborder rounded-[28px] p-2 [transform:perspective(1200px)_rotateY(-8deg)] hover:[transform:perspective(1200px)_rotateY(0deg)] transition duration-700">
+        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_385a7779b4_1a4dd95b22dd824c.png" alt="Food911 web UI" class="w-full h-[320px] md:h-[440px] object-cover rounded-[22px]">
+      </figure>
+    </section>
+
+    <section id="decisions" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">08 — Key decisions</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">The thinking behind the work.</h2>
+      <div class="mt-12 space-y-4">
+        <details class="reveal group glass gborder rounded-3xl p-7 open:bg-white/[.06]" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none"><span class="flex items-center gap-4"><span class="font-display text-sm text-mist/40">D1</span><span class="font-display text-xl font-semibold">One cart, grouped inside</span></span><span class="w-10 h-10 rounded-full border border-white/15 grid place-items-center transition group-open:rotate-45"><i class="fa-solid fa-plus"></i></span></summary>
+          <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm"><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-rose-300/80">Problem</p><p class="mt-2 text-mist/70">Separate carts for groceries and meals mean separate orders.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-ab">Decision</p><p class="mt-2 text-mist/70">A single cart with items grouped by type.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-emerald-300/80">Why</p><p class="mt-2 text-mist/70">The product’s key selling point: convenience in a single order.</p></div></div>
+        </details>
+        <details class="reveal group glass gborder rounded-3xl p-7 open:bg-white/[.06]">
+          <summary class="flex items-center justify-between cursor-pointer list-none"><span class="flex items-center gap-4"><span class="font-display text-sm text-mist/40">D2</span><span class="font-display text-xl font-semibold">Recognise, don’t read</span></span><span class="w-10 h-10 rounded-full border border-white/15 grid place-items-center transition group-open:rotate-45"><i class="fa-solid fa-plus"></i></span></summary>
+          <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm"><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-rose-300/80">Problem</p><p class="mt-2 text-mist/70">Text-heavy menus exclude younger and older users.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-ab">Decision</p><p class="mt-2 text-mist/70">Visual categories, clear icons and generous touch targets.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-emerald-300/80">Why</p><p class="mt-2 text-mist/70">Usable by users of all ages.</p></div></div>
+        </details>
+        <details class="reveal group glass gborder rounded-3xl p-7 open:bg-white/[.06]">
+          <summary class="flex items-center justify-between cursor-pointer list-none"><span class="flex items-center gap-4"><span class="font-display text-sm text-mist/40">D3</span><span class="font-display text-xl font-semibold">Mobile-first, always</span></span><span class="w-10 h-10 rounded-full border border-white/15 grid place-items-center transition group-open:rotate-45"><i class="fa-solid fa-plus"></i></span></summary>
+          <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm"><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-rose-300/80">Problem</p><p class="mt-2 text-mist/70">Food is ordered on the go, often in a hurry.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-ab">Decision</p><p class="mt-2 text-mist/70">Design every flow for the phone first, then extend to the web.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-emerald-300/80">Why</p><p class="mt-2 text-mist/70">Focus, efficiency and consistency across platforms.</p></div></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="outcome" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">09 — Outcome</p>
+      <div class="reveal mt-6 relative overflow-hidden rounded-[32px] p-10 md:p-14 bg-gradient-to-br from-ap/20 via-av/15 to-ab/20 border border-white/10">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full border border-white/10"></div>
+        <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full border border-white/10"></div>
+        <h2 class="relative font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">A seamless, intuitive app that puts usability and efficiency first.</h2>
+        <div class="relative mt-10 grid md:grid-cols-3 gap-6 text-sm">
+          <div><i class="fa-solid fa-cart-shopping text-xl text-ap"></i><p class="mt-3 font-semibold">Unique cart</p><p class="mt-1 text-mist/60">Everything from produce to meals in one order.</p></div>
+          <div><i class="fa-solid fa-people-group text-xl text-av"></i><p class="mt-3 font-semibold">Inclusive</p><p class="mt-1 text-mist/60">Designed for users of all ages.</p></div>
+          <div><i class="fa-solid fa-layer-group text-xl text-ab"></i><p class="mt-3 font-semibold">Cross-platform</p><p class="mt-1 text-mist/60">100+ consistent screens on mobile and web.</p></div>
+        </div>
+      </div>
+      <div class="reveal mt-8 glass rounded-3xl p-7 flex flex-col md:flex-row gap-6 md:items-center">
+        <span class="shrink-0 w-12 h-12 rounded-2xl bg-white/5 grid place-items-center"><i class="fa-regular fa-lightbulb text-amber-300"></i></span>
+        <p class="text-mist/65"><span class="text-mist font-semibold">What I learned: </span>a product’s key selling point lives or dies in its UX. The unified cart only worked because it felt effortless.</p>
+      </div>
+    </section>
+  </article>
+</div>
+
+<section id="next" class="relative border-t border-white/5">
+  <a href="#" data-cursor="big" class="group block relative overflow-hidden">
+    <div class="absolute inset-0"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_369398011d_9bd9dd5908127a7d.png" alt="Ampersand" class="w-full h-full object-cover opacity-25 scale-110 group-hover:scale-100 group-hover:opacity-50 transition duration-[1.4s]"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40"></div>
+    <div class="relative mx-auto max-w-7xl px-6 h-[460px] flex flex-col justify-center">
+      <p class="text-xs uppercase tracking-[.3em] text-mist/50">Next case study</p>
+      <div class="mt-5 flex items-end justify-between gap-6">
+        <h2 class="font-display text-6xl md:text-[120px] font-semibold tracking-[-0.05em] leading-none transition group-hover:translate-x-4 duration-700">Ampersand</h2>
+        <span class="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full bg-mist text-ink grid place-items-center text-2xl transition duration-500 group-hover:rotate-45 group-hover:scale-110"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+      </div>
+      <p class="mt-4 text-mist/60">Enterprise ERP · 400+ screens · Team lead</p>
+    </div>
+  </a>
+</section>
+</main>
+
+<footer id="footer" class="relative border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-3 gap-10 items-end">
+    <div><div class="font-display text-5xl md:text-6xl font-bold tracking-[-0.05em] text-mist/90">Suman<span class="grad-text">.</span></div><p class="mt-3 text-sm text-mist/50">Product Design Lead · UI/UX · Visual Design</p></div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist/60"><li><a href="https://www.linkedin.com/in/suman-senapati-046b24142/" target="_blank" class="link-u">LinkedIn</a></li><li><a href="https://www.fiverr.com/users/sumansenapati/seller_dashboard" target="_blank" class="link-u">Fiverr</a></li><li><a href="https://wellfound.com/u/suman-senapati-1" target="_blank" class="link-u">Wellfound</a></li></ul>
+    <div class="md:text-right text-sm text-mist/45"><p>sumansenapati9999@gmail.com</p><p class="mt-1">© 2025 Suman Senapati</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+try{if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
+document.querySelectorAll('[data-split]').forEach(el=>{const out=[];let i=0;const wrap=n=>{const o=document.createElement('span');o.className='split-word';const s=document.createElement('span');s.style.transitionDelay=(i++*0.055)+'s';s.appendChild(n);o.appendChild(s);return o};[...el.childNodes].forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(' '));else out.push(wrap(document.createTextNode(t)))})}else out.push(wrap(n.cloneNode(true)))});el.innerHTML='';out.forEach(n=>el.appendChild(n))});
+const countUp=el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;if(reduce){el.textContent=end;return}const d=1500,s=performance.now();const step=t=>{const p=Math.min((t-s)/d,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const phase=document.getElementById('phase-line');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal,[data-split],[data-count]').forEach(el=>io.observe(el));
+new IntersectionObserver(es=>{if(es[0].isIntersecting)phase.style.width='100%'},{threshold:.3}).observe(document.getElementById('process'));
+let touched=false;['mousemove','wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>touched=true,{once:true,passive:true}));
+setTimeout(()=>{if(!touched){document.querySelectorAll('.reveal,[data-split]').forEach(el=>el.classList.add('in'));document.querySelectorAll('[data-count]').forEach(countUp);phase.style.width='100%'}},2000);
+if(fine&&!reduce){const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');let mx=-100,my=-100,rx=-100,ry=-100;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate3d(${mx}px,${my}px,0)`});(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();document.querySelectorAll('a,button,summary').forEach(el=>{el.addEventListener('mouseenter',()=>{if(el.dataset.cursor==='big'){ring.classList.add('big');ring.textContent='NEXT'}else ring.classList.add('hov')});el.addEventListener('mouseleave',()=>{ring.classList.remove('big','hov');ring.textContent=''})})}
+if(fine&&!reduce)document.querySelectorAll('[data-magnetic]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+document.querySelectorAll('.hot').forEach(h=>h.querySelector('.hot-btn').addEventListener('click',e=>{e.stopPropagation();const was=h.classList.contains('open');document.querySelectorAll('.hot').forEach(x=>x.classList.remove('open'));if(!was)h.classList.add('open')}));
+document.addEventListener('click',()=>document.querySelectorAll('.hot').forEach(x=>x.classList.remove('open')));
+/* Unified cart demo */
+const list=document.getElementById('cart-list'),empty=document.getElementById('cart-empty'),count=document.getElementById('cart-count'),badge=document.getElementById('cart-badge');let n=0;
+const addItem=b=>{n++;count.textContent=n;badge.classList.remove('bump');void badge.offsetWidth;badge.classList.add('bump');empty.classList.add('hidden');
+  const li=document.createElement('li');li.className='cart-item flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-2.5';
+  li.innerHTML=`<span class="w-9 h-9 rounded-xl bg-ink/60 grid place-items-center ${b.dataset.color}"><i class="fa-solid ${b.dataset.icon}"></i></span><div class="flex-1"><p class="text-sm font-medium">${b.dataset.item}</p><p class="text-[11px] text-mist/45">${b.dataset.cat}</p></div><i class="fa-solid fa-check text-emerald-300 text-xs"></i>`;
+  list.appendChild(li);
+  const old=b.innerHTML;b.classList.add('added');b.innerHTML='<i class="fa-solid fa-check mr-1.5"></i>Added';setTimeout(()=>{b.classList.remove('added');b.innerHTML=old},1100)};
+document.querySelectorAll('.add-btn').forEach(b=>b.addEventListener('click',()=>addItem(b)));
+document.getElementById('cart-reset').addEventListener('click',()=>{n=0;count.textContent=0;list.querySelectorAll('.cart-item').forEach(x=>x.remove());empty.classList.remove('hidden')});
+setTimeout(()=>{if(!touched){document.querySelectorAll('.add-btn').forEach(b=>{n++;const li=document.createElement('li');li.className='flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-2.5 cart-item';li.innerHTML=`<span class="w-9 h-9 rounded-xl bg-ink/60 grid place-items-center ${b.dataset.color}"><i class="fa-solid ${b.dataset.icon}"></i></span><div class="flex-1"><p class="text-sm font-medium">${b.dataset.item}</p><p class="text-[11px] text-mist/45">${b.dataset.cat}</p></div><i class="fa-solid fa-check text-emerald-300 text-xs"></i>`;list.appendChild(li)});count.textContent=n;empty.classList.add('hidden')}},2100);
+const header=document.getElementById('header'),bar=document.getElementById('scroll-progress'),shot=document.getElementById('hero-shot'),rb=document.getElementById('read-bar'),body=document.getElementById('cs-body');
+const chapters=[...document.querySelectorAll('[data-chapter]')],links=[...document.querySelectorAll('.toc-link')];let lastY=0;
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%';header.style.transform=(y>lastY&&y>200)?'translateY(-140%)':'';lastY=y;
+  if(!reduce){const p=Math.min(y/500,1);shot.style.transform=`rotateX(${22*(1-p)}deg) scale(${.94+.06*p})`}
+  const br=body.getBoundingClientRect();rb.style.width=Math.min(Math.max(-br.top/(br.height-innerHeight),0),1)*100+'%';
+  let act=0;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.4)act=i});links.forEach((l,i)=>l.classList.toggle('active',i===act));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(reduce)shot.style.transform='none';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#04070D',panel:'#0B1220',ab:'#3B82F6',av:'#A855F7',ap:'#F472B6',mist:'#E6EBF5'},fontFamily:{display:['Sora','sans-serif'],sans:['"IBM Plex Sans"','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+body{background:#04070D;color:#E6EBF5;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:#A855F7;color:#fff}
+.grad-text{background:linear-gradient(100deg,#60A5FA 0%,#A855F7 45%,#F472B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,235,245,.08)}
+.gborder{position:relative;isolation:isolate}
+.gborder::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(59,130,246,.7),rgba(168,85,247,.15) 40%,rgba(244,114,182,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.3;transition:opacity .5s}
+.gborder:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.spot:hover::after{opacity:1}
+.grid-bg{background-image:linear-gradient(rgba(230,235,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,235,245,.035) 1px,transparent 1px);background-size:64px 64px}
+.js .reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split-word>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
+.split.in .split-word>span{transform:none}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:9999px;transform:translate3d(-100px,-100px,0)}
+#cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#E6EBF5}
+#cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(230,235,245,.35);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
+#cursor-ring.hov{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:rgba(168,85,247,.8);background:rgba(168,85,247,.08)}
+@media (hover:none),(pointer:coarse){#cursor-dot,#cursor-ring{display:none}}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.035;mix-blend-mode:overlay}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s}
+.btn-shine:hover::after{left:140%}
+.link-u{background:linear-gradient(90deg,#A855F7,#F472B6) left bottom/0 1px no-repeat;transition:background-size .4s}
+.link-u:hover{background-size:100% 1px}
+#aud-pill{transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s}
+.aud-panel{display:none}
+.aud-panel.active{display:grid;animation:tabin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes tabin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.chip-sel.on{background:linear-gradient(90deg,#3B82F6,#A855F7);border-color:transparent;color:#fff}
+.faq .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.faq.open .faq-body{grid-template-rows:1fr}
+.faq.open .faq-icon{transform:rotate(45deg);background:#E6EBF5;color:#04070D}
+.field{background:rgba(4,7,13,.6);border:1px solid rgba(230,235,245,.1);transition:border-color .3s,box-shadow .3s}
+.field:focus{outline:none;border-color:#A855F7;box-shadow:0 0 0 4px rgba(168,85,247,.15)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none;filter:none}.split-word>span{transform:none}}
+</style>
+</head>
+<body class="overflow-x-hidden">
+<div id="cursor-dot"></div><div id="cursor-ring"></div>
+<div class="fixed inset-0 noise pointer-events-none z-[90]"></div>
+<div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-[95] bg-gradient-to-r from-ab via-av to-ap"></div>
+
+<header id="header" class="fixed top-4 inset-x-0 z-[80] px-4 transition-transform duration-500">
+  <nav class="glass mx-auto max-w-6xl rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3" data-magnetic><span class="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-ab via-av to-ap font-display font-bold text-sm text-white">SS</span><span class="hidden sm:block font-display font-semibold tracking-tight">Suman Senapati</span></a>
+    <ul class="hidden md:flex items-center gap-1 text-sm text-mist/70">
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Home</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Work</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Case Study</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">About</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full bg-white/[.07] text-mist">Services</a></li>
+    </ul>
+    <div class="flex items-center gap-2"><a href="#contact" data-magnetic class="btn-shine hidden sm:inline-flex items-center gap-2 rounded-full bg-mist text-ink px-5 py-2.5 text-sm font-semibold">Hire me <i class="fa-solid fa-arrow-right text-xs -rotate-45"></i></a><button id="menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/5 grid place-items-center" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button></div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden glass mx-auto max-w-6xl mt-2 rounded-3xl p-4"><a href="#" class="block px-4 py-3 rounded-xl">Home</a><a href="#" class="block px-4 py-3 rounded-xl">Work</a><a href="#" class="block px-4 py-3 rounded-xl">Case Study</a><a href="#" class="block px-4 py-3 rounded-xl">About</a><a href="#" class="block px-4 py-3 rounded-xl bg-white/5">Services</a></div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section id="svc-hero" class="relative h-[780px] overflow-hidden">
+  <div class="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
+  <div class="absolute -top-20 right-1/4 w-[620px] h-[620px] rounded-full bg-av/20 blur-[150px]"></div>
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-ab/15 blur-[140px]"></div>
+  <div id="gyro" class="absolute right-[-25%] md:right-[-6%] lg:right-[2%] top-[260px] md:top-[110px] w-[460px] h-[460px] md:w-[620px] md:h-[620px] opacity-50 md:opacity-100"></div>
+  <div class="relative z-10 mx-auto max-w-7xl px-6 pt-44">
+    <div class="reveal flex items-center gap-3 text-xs uppercase tracking-[.3em] text-mist/50"><span class="w-8 h-px bg-av"></span>Services</div>
+    <h1 data-split class="split mt-6 font-display font-semibold tracking-[-0.045em] leading-[0.95] text-5xl sm:text-7xl lg:text-[96px] max-w-4xl">Senior design, without the <span class="grad-text">guesswork.</span></h1>
+    <p class="reveal mt-7 max-w-xl text-lg text-mist/60">Whether you’re hiring a Product Design Lead or need a partner for one product, you get the same thing: clear thinking, research-backed decisions, and polished work that’s ready to build.</p>
+    <div class="reveal mt-10 flex flex-wrap gap-4">
+      <a href="#contact" data-magnetic class="btn-shine inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ab via-av to-ap px-7 py-4 font-semibold">Start a project <i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+      <a href="#models" data-magnetic class="inline-flex items-center gap-3 rounded-full border border-mist/15 px-7 py-4 hover:bg-white/5 transition">See how we can work</a>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE SWITCH -->
+<section id="audience" class="relative py-20">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="reveal flex justify-center">
+      <div id="aud-switch" class="relative glass rounded-full p-1.5 flex text-sm font-medium">
+        <span id="aud-pill" class="absolute top-1.5 bottom-1.5 left-1.5 rounded-full bg-mist"></span>
+        <button class="aud-btn relative z-10 px-6 py-3 rounded-full text-ink transition-colors" data-aud="client"><i class="fa-solid fa-briefcase mr-2"></i>I need a project</button>
+        <button class="aud-btn relative z-10 px-6 py-3 rounded-full text-mist/70 transition-colors" data-aud="hiring"><i class="fa-solid fa-user-tie mr-2"></i>I’m hiring</button>
+      </div>
+    </div>
+    <div class="mt-12">
+      <div id="aud-client" class="aud-panel active md:grid-cols-3 gap-5">
+        <div class="glass gborder rounded-3xl p-7 md:col-span-1"><p class="text-xs uppercase tracking-[.2em] text-av">For founders &amp; product teams</p><h3 class="mt-4 font-display text-2xl font-semibold">A senior designer who thinks like a product owner.</h3></div>
+        <div class="glass rounded-3xl p-7"><i class="fa-solid fa-bolt text-ab text-xl"></i><p class="mt-4 font-semibold">Fast ramp-up</p><p class="mt-2 text-sm text-mist/55">8 years across 8 industries means less explaining and faster first drafts.</p></div>
+        <div class="glass rounded-3xl p-7"><i class="fa-solid fa-handshake text-ap text-xl"></i><p class="mt-4 font-semibold">Direct collaboration</p><p class="mt-2 text-sm text-mist/55">You work with me, not a chain of account managers. Also on Fiverr.</p></div>
+      </div>
+      <div id="aud-hiring" class="aud-panel md:grid-cols-3 gap-5">
+        <div class="glass gborder rounded-3xl p-7"><p class="text-xs uppercase tracking-[.2em] text-ab">For hiring managers</p><h3 class="mt-4 font-display text-2xl font-semibold">Open to Product Design Lead &amp; Senior Product Designer roles.</h3><p class="mt-3 text-sm text-mist/55">Mumbai-based · remote, hybrid or on-site.</p></div>
+        <div class="glass rounded-3xl p-7"><i class="fa-solid fa-people-group text-av text-xl"></i><p class="mt-4 font-semibold">Proven team lead</p><p class="mt-2 text-sm text-mist/55">Has led 4–5 designers on multiple projects, including 400+ screens at Ampersand.</p></div>
+        <div class="glass rounded-3xl p-7"><i class="fa-solid fa-file-lines text-ap text-xl"></i><p class="mt-4 font-semibold">Ready for screening</p><p class="mt-2 text-sm text-mist/55">CV, NDA work walkthroughs and a brand-design case study, available on request.</p><a href="https://wellfound.com/u/suman-senapati-1" target="_blank" class="mt-4 inline-flex items-center gap-2 text-sm text-av link-u">View on Wellfound <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <h2 data-split class="split font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] max-w-2xl">What I can <span class="grad-text">do for you.</span></h2>
+      <p class="reveal max-w-sm text-mist/55">Pick one, or combine them into an end-to-end engagement.</p>
+    </div>
+    <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ab/30 to-av/10 grid place-items-center text-xl text-ab group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-cube"></i></span><span class="font-display text-sm text-mist/30">01</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">End-to-end Product Design</h3>
+        <p class="mt-3 text-sm text-mist/55">From requirements to production-ready UI for web and mobile products.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>Requirements &amp; research</li><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>IA, user flows &amp; wireframes</li><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>Hi-fi UI &amp; prototypes</li></ul>
+      </article>
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500 [transition-delay:.08s]">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-av/30 to-ap/10 grid place-items-center text-xl text-av group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-magnifying-glass-chart"></i></span><span class="font-display text-sm text-mist/30">02</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">UX Research &amp; Audit</h3>
+        <p class="mt-3 text-sm text-mist/55">Find where users struggle and why, then fix what matters most.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Usability testing &amp; interviews</li><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Analytics review (GA4, Mixpanel)</li><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Prioritised recommendations</li></ul>
+      </article>
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500 [transition-delay:.16s]">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ap/30 to-av/10 grid place-items-center text-xl text-ap group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-cubes"></i></span><span class="font-display text-sm text-mist/30">03</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">Design Systems</h3>
+        <p class="mt-3 text-sm text-mist/55">A shared language that keeps your product consistent as it grows.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Tokens, colour &amp; type scales</li><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Reusable Figma components</li><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Usage guidelines</li></ul>
+      </article>
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ab/30 to-av/10 grid place-items-center text-xl text-ab group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-chart-pie"></i></span><span class="font-display text-sm text-mist/30">04</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">Enterprise &amp; Dashboard UX</h3>
+        <p class="mt-3 text-sm text-mist/55">Complex, data-heavy, role-based products made calm and usable.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>ERP, SaaS &amp; admin portals</li><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>Role-based access patterns</li><li><i class="fa-solid fa-check text-ab mr-2 text-xs"></i>Data tables &amp; monitoring</li></ul>
+      </article>
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500 [transition-delay:.08s]">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-av/30 to-ap/10 grid place-items-center text-xl text-av group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-mobile-screen"></i></span><span class="font-display text-sm text-mist/30">05</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">Mobile App Design</h3>
+        <p class="mt-3 text-sm text-mist/55">Mobile-first iOS and Android experiences, following Material 3 and Apple HIG.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Consumer &amp; field apps</li><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Accessibility-first patterns</li><li><i class="fa-solid fa-check text-av mr-2 text-xs"></i>Interactive prototypes</li></ul>
+      </article>
+      <article class="reveal spot gborder glass relative rounded-[28px] p-8 group hover:-translate-y-1.5 transition duration-500 [transition-delay:.16s]">
+        <div class="flex items-center justify-between"><span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ap/30 to-ab/10 grid place-items-center text-xl text-ap group-hover:scale-110 group-hover:rotate-6 transition"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="font-display text-sm text-mist/30">06</span></div>
+        <h3 class="mt-7 font-display text-2xl font-semibold">Brand &amp; Web Experiences</h3>
+        <p class="mt-3 text-sm text-mist/55">Brand-aware marketing sites and visual identity, buildable in Webflow or Framer.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mist/70"><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Brand development</li><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Landing pages &amp; websites</li><li><i class="fa-solid fa-check text-ap mr-2 text-xs"></i>Collateral &amp; icon design</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODELS -->
+<section id="models" class="relative py-24 border-y border-white/5 bg-panel/40">
+  <div class="mx-auto max-w-7xl px-6">
+    <p class="reveal text-xs uppercase tracking-[.3em] text-ab text-center">Ways to work together</p>
+    <h2 data-split class="split mt-5 font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-center">Choose your <span class="grad-text">pace.</span></h2>
+    <div class="mt-16 grid lg:grid-cols-3 gap-5 items-stretch">
+      <div class="reveal glass gborder rounded-[32px] p-8 flex flex-col">
+        <div class="flex items-center gap-3"><i class="fa-solid fa-stopwatch text-ab"></i><span class="font-display font-semibold text-lg">Sprint</span></div>
+        <p class="mt-4 text-mist/55 text-sm">A focused, fixed-scope engagement to unblock a decision fast.</p>
+        <p class="mt-8 font-display text-3xl font-semibold">1–3 weeks</p>
+        <ul class="mt-8 space-y-3 text-sm text-mist/70 flex-1"><li><i class="fa-solid fa-circle-check text-ab mr-2"></i>UX audit or usability study</li><li><i class="fa-solid fa-circle-check text-ab mr-2"></i>Concept prototype</li><li><i class="fa-solid fa-circle-check text-ab mr-2"></i>Findings &amp; next steps</li></ul>
+        <a href="#contact" data-magnetic class="mt-8 inline-flex justify-center items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 hover:bg-white/5 transition">Plan a sprint</a>
+      </div>
+      <div class="reveal relative rounded-[32px] p-[1px] bg-gradient-to-b from-ab via-av to-ap [transition-delay:.1s] lg:-translate-y-4">
+        <div class="h-full rounded-[31px] bg-panel p-8 flex flex-col relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-av/25 blur-[80px]"></div>
+          <div class="relative flex items-center justify-between"><div class="flex items-center gap-3"><i class="fa-solid fa-rocket text-av"></i><span class="font-display font-semibold text-lg">Project</span></div><span class="text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-gradient-to-r from-ab to-av">Recommended</span></div>
+          <p class="relative mt-4 text-mist/60 text-sm">End-to-end design of a product or major feature, from discovery to handoff.</p>
+          <p class="relative mt-8 font-display text-3xl font-semibold">Scoped to goals</p>
+          <ul class="relative mt-8 space-y-3 text-sm text-mist/75 flex-1"><li><i class="fa-solid fa-circle-check text-av mr-2"></i>Research, IA &amp; flows</li><li><i class="fa-solid fa-circle-check text-av mr-2"></i>Full hi-fi UI + design system</li><li><i class="fa-solid fa-circle-check text-av mr-2"></i>Prototypes &amp; usability tests</li><li><i class="fa-solid fa-circle-check text-av mr-2"></i>Dev handoff &amp; design QA</li></ul>
+          <a href="#contact" data-magnetic class="btn-shine relative mt-8 inline-flex justify-center items-center gap-2 rounded-full bg-mist text-ink px-6 py-3.5 font-semibold">Start a project <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i></a>
+        </div>
+      </div>
+      <div class="reveal glass gborder rounded-[32px] p-8 flex flex-col [transition-delay:.2s]">
+        <div class="flex items-center gap-3"><i class="fa-solid fa-people-arrows text-ap"></i><span class="font-display font-semibold text-lg">Embedded lead</span></div>
+        <p class="mt-4 text-mist/55 text-sm">I join your team as a design lead, full-time or on a retainer.</p>
+        <p class="mt-8 font-display text-3xl font-semibold">Ongoing</p>
+        <ul class="mt-8 space-y-3 text-sm text-mist/70 flex-1"><li><i class="fa-solid fa-circle-check text-ap mr-2"></i>Own UX direction across products</li><li><i class="fa-solid fa-circle-check text-ap mr-2"></i>Lead &amp; mentor designers</li><li><i class="fa-solid fa-circle-check text-ap mr-2"></i>Partner with PM &amp; engineering</li></ul>
+        <a href="#contact" data-magnetic class="mt-8 inline-flex justify-center items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 hover:bg-white/5 transition">Discuss a role</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEES + NEXT STEPS -->
+<section id="promise" class="relative py-28">
+  <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16">
+    <div>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">Quality, delivered</p>
+      <h2 data-split class="split mt-5 font-display text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.05]">What you can <span class="grad-text">count on.</span></h2>
+      <div class="mt-10 grid sm:grid-cols-2 gap-4">
+        <div class="reveal glass rounded-2xl p-5"><i class="fa-solid fa-brain text-av"></i><p class="mt-3 font-semibold text-sm">A rationale for every decision</p></div>
+        <div class="reveal glass rounded-2xl p-5 [transition-delay:.05s]"><i class="fa-solid fa-cubes text-ab"></i><p class="mt-3 font-semibold text-sm">A reusable component system</p></div>
+        <div class="reveal glass rounded-2xl p-5 [transition-delay:.1s]"><i class="fa-solid fa-code text-ap"></i><p class="mt-3 font-semibold text-sm">Dev-ready specs &amp; states</p></div>
+        <div class="reveal glass rounded-2xl p-5 [transition-delay:.15s]"><i class="fa-solid fa-universal-access text-av"></i><p class="mt-3 font-semibold text-sm">Accessibility (WCAG) built in</p></div>
+        <div class="reveal glass rounded-2xl p-5 [transition-delay:.2s]"><i class="fa-solid fa-calendar-check text-ab"></i><p class="mt-3 font-semibold text-sm">Regular demos, no surprises</p></div>
+        <div class="reveal glass rounded-2xl p-5 [transition-delay:.25s]"><i class="fa-brands fa-figma text-ap"></i><p class="mt-3 font-semibold text-sm">You own every Figma file</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ab">After you reach out</p>
+      <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.05]">What happens next.</h2>
+      <ol class="mt-10 relative space-y-6">
+        <span class="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-ab via-av to-ap opacity-40"></span>
+        <li class="reveal relative pl-14"><span class="absolute left-0 top-0 w-10 h-10 rounded-full glass grid place-items-center text-sm font-display">1</span><p class="font-display font-semibold">20-minute intro call</p><p class="text-sm text-mist/55 mt-1">We talk through your goals, users and constraints.</p></li>
+        <li class="reveal relative pl-14 [transition-delay:.08s]"><span class="absolute left-0 top-0 w-10 h-10 rounded-full glass grid place-items-center text-sm font-display">2</span><p class="font-display font-semibold">Proposal &amp; timeline</p><p class="text-sm text-mist/55 mt-1">Clear scope, milestones and deliverables, with no vague estimates.</p></li>
+        <li class="reveal relative pl-14 [transition-delay:.16s]"><span class="absolute left-0 top-0 w-10 h-10 rounded-full glass grid place-items-center text-sm font-display">3</span><p class="font-display font-semibold">Kickoff &amp; discovery</p><p class="text-sm text-mist/55 mt-1">Stakeholder interviews, research plan and access set-up.</p></li>
+        <li class="reveal relative pl-14 [transition-delay:.24s]"><span class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-ab via-av to-ap grid place-items-center text-sm font-display">4</span><p class="font-display font-semibold">Design, validate, deliver</p><p class="text-sm text-mist/55 mt-1">Iterative demos, then a clean handoff and support through launch.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms" class="relative py-20 border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 class="reveal font-display text-3xl md:text-4xl font-semibold tracking-tight">Hire me where you’re comfortable.</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      <a href="https://www.linkedin.com/in/suman-senapati-046b24142/" target="_blank" class="reveal group glass gborder rounded-3xl p-7 flex items-center gap-5 hover:bg-white/[.07] transition"><span class="w-14 h-14 rounded-2xl bg-[#0A66C2] grid place-items-center text-2xl group-hover:scale-110 transition"><i class="fa-brands fa-linkedin-in"></i></span><div class="flex-1"><p class="font-display font-semibold text-lg">LinkedIn</p><p class="text-sm text-mist/50">Full-time roles &amp; references</p></div><i class="fa-solid fa-arrow-right -rotate-45 text-mist/40 group-hover:text-mist group-hover:rotate-0 transition"></i></a>
+      <a href="https://www.fiverr.com/users/sumansenapati/seller_dashboard" target="_blank" class="reveal group glass gborder rounded-3xl p-7 flex items-center gap-5 hover:bg-white/[.07] transition [transition-delay:.08s]"><span class="w-14 h-14 rounded-2xl bg-[#1DBF73] grid place-items-center text-2xl font-display font-bold text-white group-hover:scale-110 transition">fi</span><div class="flex-1"><p class="font-display font-semibold text-lg">Fiverr</p><p class="text-sm text-mist/50">Protected, milestone-based gigs</p></div><i class="fa-solid fa-arrow-right -rotate-45 text-mist/40 group-hover:text-mist group-hover:rotate-0 transition"></i></a>
+      <a href="https://wellfound.com/u/suman-senapati-1" target="_blank" class="reveal group glass gborder rounded-3xl p-7 flex items-center gap-5 hover:bg-white/[.07] transition [transition-delay:.16s]"><span class="w-14 h-14 rounded-2xl bg-black border border-white/15 grid place-items-center text-xl group-hover:scale-110 transition"><i class="fa-solid fa-v text-ap"></i></span><div class="flex-1"><p class="font-display font-semibold text-lg">Wellfound</p><p class="text-sm text-mist/50">Startup roles &amp; founders</p></div><i class="fa-solid fa-arrow-right -rotate-45 text-mist/40 group-hover:text-mist group-hover:rotate-0 transition"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="relative py-24">
+  <div class="mx-auto max-w-4xl px-6">
+    <h2 data-split class="split font-display text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-center">Questions, <span class="grad-text">answered.</span></h2>
+    <div class="mt-12 space-y-3">
+      <div class="faq open reveal glass rounded-2xl"><button class="faq-q w-full flex items-center justify-between gap-6 p-6 text-left"><span class="font-display font-semibold">Do you work with international clients and time zones?</span><span class="faq-icon shrink-0 w-9 h-9 rounded-full border border-white/15 grid place-items-center transition"><i class="fa-solid fa-plus text-sm"></i></span></button><div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-mist/60 text-sm">Yes. I’m based in Mumbai (IST) and collaborate async-first, with overlapping hours for calls with teams in Europe, the Middle East, APAC and the US.</p></div></div></div>
+      <div class="faq reveal glass rounded-2xl"><button class="faq-q w-full flex items-center justify-between gap-6 p-6 text-left"><span class="font-display font-semibold">Can you join as a full-time Product Design Lead?</span><span class="faq-icon shrink-0 w-9 h-9 rounded-full border border-white/15 grid place-items-center transition"><i class="fa-solid fa-plus text-sm"></i></span></button><div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-mist/60 text-sm">Yes. I’m open to lead and senior product design roles. Reach out on LinkedIn or Wellfound, or use the form below and pick “I’m hiring”.</p></div></div></div>
+      <div class="faq reveal glass rounded-2xl"><button class="faq-q w-full flex items-center justify-between gap-6 p-6 text-left"><span class="font-display font-semibold">Can I see work that isn’t in the portfolio?</span><span class="faq-icon shrink-0 w-9 h-9 rounded-full border border-white/15 grid place-items-center transition"><i class="fa-solid fa-plus text-sm"></i></span></button><div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-mist/60 text-sm">Banking, HR and public-sector projects are under NDA. I can walk you through them on a screen-share during screening, along with my brand design case study.</p></div></div></div>
+      <div class="faq reveal glass rounded-2xl"><button class="faq-q w-full flex items-center justify-between gap-6 p-6 text-left"><span class="font-display font-semibold">What do I get at the end of a project?</span><span class="faq-icon shrink-0 w-9 h-9 rounded-full border border-white/15 grid place-items-center transition"><i class="fa-solid fa-plus text-sm"></i></span></button><div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-mist/60 text-sm">Organised Figma files with a component library, documented flows and states, interactive prototypes and research findings. Everything engineers need to build with confidence.</p></div></div></div>
+      <div class="faq reveal glass rounded-2xl"><button class="faq-q w-full flex items-center justify-between gap-6 p-6 text-left"><span class="font-display font-semibold">Do you also build in Webflow or Framer?</span><span class="faq-icon shrink-0 w-9 h-9 rounded-full border border-white/15 grid place-items-center transition"><i class="fa-solid fa-plus text-sm"></i></span></button><div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-mist/60 text-sm">For marketing sites and landing pages, yes. For complex products, I partner closely with your engineering team.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="relative py-28 overflow-hidden">
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full bg-gradient-to-r from-ab/20 via-av/20 to-ap/20 blur-[140px]"></div>
+  <div class="relative mx-auto max-w-6xl px-6 grid lg:grid-cols-5 gap-10">
+    <div class="lg:col-span-2">
+      <h2 data-split class="split font-display text-4xl md:text-6xl font-semibold tracking-[-0.04em] leading-[1]">Let’s <span class="grad-text">talk.</span></h2>
+      <p class="reveal mt-6 text-mist/60">Tell me a little about what you’re building. I usually reply within 24 hours.</p>
+      <div class="reveal mt-10 space-y-4 text-sm">
+        <a href="#" class="flex items-center gap-4 group"><span class="w-11 h-11 rounded-xl glass grid place-items-center group-hover:bg-white/10 transition"><i class="fa-regular fa-envelope text-av"></i></span><span class="link-u">sumansenapati9999@gmail.com</span></a>
+        <a href="#" class="flex items-center gap-4 group"><span class="w-11 h-11 rounded-xl glass grid place-items-center group-hover:bg-white/10 transition"><i class="fa-solid fa-phone text-ab"></i></span><span class="link-u">+91 70213 99064</span></a>
+        <div class="flex items-center gap-4"><span class="w-11 h-11 rounded-xl glass grid place-items-center"><i class="fa-solid fa-location-dot text-ap"></i></span><span>Mumbai, Maharashtra · IST</span></div>
+      </div>
+    </div>
+    <form id="contact-form" class="reveal lg:col-span-3 glass gborder rounded-[32px] p-7 md:p-10 space-y-6" novalidate>
+      <div>
+        <p class="text-sm text-mist/60 mb-3">I’m reaching out as</p>
+        <div class="flex gap-2" id="role-chips">
+          <button type="button" class="chip-sel on flex-1 rounded-xl border border-white/10 px-4 py-3 text-sm transition" data-single>Client / Founder</button>
+          <button type="button" class="chip-sel flex-1 rounded-xl border border-white/10 px-4 py-3 text-sm transition" data-single>Hiring manager</button>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block"><span class="text-sm text-mist/60">Name</span><input type="text" placeholder="Your name" class="field mt-2 w-full rounded-xl px-4 py-3.5 text-sm placeholder:text-mist/30"></label>
+        <label class="block"><span class="text-sm text-mist/60">Email</span><input type="email" placeholder="you@company.com" class="field mt-2 w-full rounded-xl px-4 py-3.5 text-sm placeholder:text-mist/30"></label>
+      </div>
+      <div>
+        <p class="text-sm text-mist/60 mb-3">What do you need?</p>
+        <div class="flex flex-wrap gap-2" id="need-chips">
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">Product design</button>
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">UX audit</button>
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">Design system</button>
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">Mobile app</button>
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">Dashboard / ERP</button>
+          <button type="button" class="chip-sel rounded-full border border-white/10 px-4 py-2 text-sm transition">Full-time role</button>
+        </div>
+      </div>
+      <label class="block"><span class="text-sm text-mist/60">Timeline</span>
+        <select class="field mt-2 w-full rounded-xl px-4 py-3.5 text-sm text-mist"><option class="bg-panel">As soon as possible</option><option class="bg-panel">Within a month</option><option class="bg-panel">1–3 months</option><option class="bg-panel">Just exploring</option></select>
+      </label>
+      <label class="block"><span class="text-sm text-mist/60">Tell me more</span><textarea rows="4" placeholder="What are you building, and what does success look like?" class="field mt-2 w-full rounded-xl px-4 py-3.5 text-sm placeholder:text-mist/30 resize-none"></textarea></label>
+      <button id="submit-btn" type="submit" class="btn-shine w-full inline-flex justify-center items-center gap-3 rounded-full bg-gradient-to-r from-ab via-av to-ap px-8 py-4 font-semibold transition"><span id="submit-label">Send message</span><i id="submit-icon" class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="footer" class="relative border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-3 gap-10 items-end">
+    <div><div class="font-display text-5xl md:text-6xl font-bold tracking-[-0.05em] text-mist/90">Suman<span class="grad-text">.</span></div><p class="mt-3 text-sm text-mist/50">Product Design Lead · UI/UX · Visual Design</p></div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist/60"><li><a href="#" class="link-u">Home</a></li><li><a href="#" class="link-u">Work</a></li><li><a href="#" class="link-u">Case Study</a></li><li><a href="#" class="link-u">About</a></li></ul>
+    <div class="md:text-right text-sm text-mist/45"><p>Mumbai, Maharashtra</p><p class="mt-1">© 2025 Suman Senapati</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+try{if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
+document.querySelectorAll('[data-split]').forEach(el=>{const out=[];let i=0;const wrap=n=>{const o=document.createElement('span');o.className='split-word';const s=document.createElement('span');s.style.transitionDelay=(i++*0.055)+'s';s.appendChild(n);o.appendChild(s);return o};[...el.childNodes].forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(' '));else out.push(wrap(document.createTextNode(t)))})}else out.push(wrap(n.cloneNode(true)))});el.innerHTML='';out.forEach(n=>el.appendChild(n))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal,[data-split]').forEach(el=>io.observe(el));
+let touched=false;['mousemove','wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>touched=true,{once:true,passive:true}));
+setTimeout(()=>{if(!touched)document.querySelectorAll('.reveal,[data-split]').forEach(el=>el.classList.add('in'))},2000);
+
+if(fine&&!reduce){const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');let mx=-100,my=-100,rx=-100,ry=-100;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate3d(${mx}px,${my}px,0)`});(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hov'));el.addEventListener('mouseleave',()=>ring.classList.remove('hov'))})}
+if(fine&&!reduce)document.querySelectorAll('[data-magnetic]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+const header=document.getElementById('header'),bar=document.getElementById('scroll-progress');let lastY=0;
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%';header.style.transform=(y>lastY&&y>200)?'translateY(-140%)':'';lastY=y},{passive:true});
+document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+
+/* Audience switch */
+const pill=document.getElementById('aud-pill'),abtns=[...document.querySelectorAll('.aud-btn')];
+const setAud=b=>{pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`;abtns.forEach(x=>{x.classList.toggle('text-ink',x===b);x.classList.toggle('text-mist/70',x!==b)});document.querySelectorAll('.aud-panel').forEach(p=>p.classList.remove('active'));document.getElementById('aud-'+b.dataset.aud).classList.add('active')};
+abtns.forEach(b=>b.addEventListener('click',()=>setAud(b)));
+requestAnimationFrame(()=>setAud(abtns[0]));addEventListener('resize',()=>setAud(abtns.find(b=>b.classList.contains('text-ink'))||abtns[0]));
+if(document.fonts)document.fonts.ready.then(()=>setAud(abtns.find(b=>b.classList.contains('text-ink'))||abtns[0]));
+
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{const f=q.parentElement,was=f.classList.contains('open');document.querySelectorAll('.faq').forEach(x=>x.classList.remove('open'));if(!was)f.classList.add('open')}));
+
+/* Chips */
+document.querySelectorAll('#role-chips .chip-sel').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#role-chips .chip-sel').forEach(x=>x.classList.remove('on'));c.classList.add('on')}));
+document.querySelectorAll('#need-chips .chip-sel').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+
+/* Submit */
+document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();const l=document.getElementById('submit-label'),i=document.getElementById('submit-icon'),b=document.getElementById('submit-btn');
+  l.textContent='Sending…';i.className='fa-solid fa-circle-notch fa-spin';b.disabled=true;
+  setTimeout(()=>{l.textContent='Message sent — talk soon!';i.className='fa-solid fa-check';b.classList.remove('from-ab','via-av','to-ap');b.classList.add('from-emerald-500','to-emerald-400','via-emerald-500')},1400)});
+
+/* 3D gyroscope */
+(function(){const c=document.getElementById('gyro');if(!window.THREE||!c)return;let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));c.appendChild(r.domElement);const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=9;
+s.add(new THREE.AmbientLight(0x303050,1));[[0x3B82F6,-4,3,4],[0xF472B6,4,-2,4],[0xA855F7,0,4,-3]].forEach(a=>{const l=new THREE.PointLight(a[0],3.2,25);l.position.set(a[1],a[2],a[3]);s.add(l)});
+const g=new THREE.Group();s.add(g);
+const mk=(rad,tube,col)=>new THREE.Mesh(new THREE.TorusGeometry(rad,tube,48,200),new THREE.MeshStandardMaterial({color:col,metalness:.95,roughness:.15}));
+const r1=mk(2.2,.07,0x9aa6c8),r2=mk(1.75,.07,0x9aa6c8),r3=mk(1.3,.07,0x9aa6c8);g.add(r1,r2,r3);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.55,64,64),new THREE.MeshStandardMaterial({color:0x111428,metalness:.9,roughness:.1,emissive:0x2a1050,emissiveIntensity:.6}));g.add(core);
+const glow=new THREE.Mesh(new THREE.SphereGeometry(.62,32,32),new THREE.MeshBasicMaterial({color:0xA855F7,wireframe:true,transparent:true,opacity:.15}));g.add(glow);
+const N=400,p=new Float32Array(N*3);for(let i=0;i<N;i++){const rr=3+Math.random()*3,t=Math.random()*6.28,u=Math.acos(2*Math.random()-1);p[i*3]=rr*Math.sin(u)*Math.cos(t);p[i*3+1]=rr*Math.sin(u)*Math.sin(t);p[i*3+2]=rr*Math.cos(u)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(p,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xE6EBF5,size:.02,transparent:true,opacity:.5}));s.add(pts);
+const rs=()=>{const w=c.clientWidth,h=c.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();if(window.ResizeObserver)new ResizeObserver(rs).observe(c);
+let tx=0,ty=0,cx=0,cy=0;addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const ck=new THREE.Clock();(function loop(){requestAnimationFrame(loop);const t=ck.getElapsedTime()*(reduce?.2:1);cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+r1.rotation.x=t*.5;r1.rotation.y=t*.2;r2.rotation.y=t*.7;r2.rotation.z=t*.3;r3.rotation.x=-t*.6;r3.rotation.z=t*.9;glow.rotation.y=t*.4;
+g.rotation.y=cx*.8;g.rotation.x=cy*.6+Math.min(scrollY/600,1)*.5;pts.rotation.y=t*.03;core.scale.setScalar(1+Math.sin(t*2)*.04);r.render(s,cam)})();})();
+})();
+</script>
+</body>
+</html>

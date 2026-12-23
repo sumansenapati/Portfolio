@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#04070D',panel:'#0B1220',ab:'#3B82F6',av:'#A855F7',ap:'#F472B6',mist:'#E6EBF5'},fontFamily:{display:['Sora','sans-serif'],sans:['"IBM Plex Sans"','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+body{background:#04070D;color:#E6EBF5;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:#A855F7;color:#fff}
+.grad-text{background:linear-gradient(100deg,#60A5FA 0%,#A855F7 45%,#F472B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,235,245,.08)}
+.gborder{position:relative;isolation:isolate}
+.gborder::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(59,130,246,.7),rgba(168,85,247,.15) 40%,rgba(244,114,182,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.35;transition:opacity .5s}
+.gborder:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.spot:hover::after{opacity:1}
+.grid-bg{background-image:linear-gradient(rgba(230,235,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,235,245,.035) 1px,transparent 1px);background-size:64px 64px}
+.js .reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split-word>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
+.split.in .split-word>span{transform:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{animation:marquee 46s linear infinite;width:max-content}
+.marquee.rev{animation-direction:reverse}
+.marquee-wrap:hover .marquee{animation-play-state:paused}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.live-dot{animation:pulse-ring 1.8s infinite}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.spin-slow{animation:spin-slow 14s linear infinite}
+@keyframes scrollcue{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.scrollcue{animation:scrollcue 1.8s ease-in-out infinite}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:9999px;transform:translate3d(-100px,-100px,0)}
+#cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#E6EBF5}
+#cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(230,235,245,.35);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:flex;align-items:center;justify-content:center;font:600 10px Sora;letter-spacing:.08em;color:#04070D;mix-blend-mode:normal}
+#cursor-ring.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:linear-gradient(135deg,#3B82F6,#A855F7,#F472B6);border-color:transparent}
+#cursor-ring.hov{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:rgba(168,85,247,.8);background:rgba(168,85,247,.08)}
+@media (hover:none),(pointer:coarse){#cursor-dot,#cursor-ring{display:none}}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tilt-in{transform:translateZ(40px)}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.035;mix-blend-mode:overlay}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s}
+.btn-shine:hover::after{left:140%}
+.link-u{background:linear-gradient(90deg,#A855F7,#F472B6) left bottom/0 1px no-repeat;transition:background-size .4s}
+.link-u:hover{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none;filter:none}.split-word>span{transform:none}}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<div id="cursor-dot"></div><div id="cursor-ring"></div>
+<div class="fixed inset-0 noise pointer-events-none z-[90]"></div>
+<div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-[95] bg-gradient-to-r from-ab via-av to-ap"></div>
+
+<!-- HEADER -->
+<header id="header" class="fixed top-4 inset-x-0 z-[80] px-4 transition-transform duration-500">
+  <nav class="glass mx-auto max-w-6xl rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3" data-magnetic>
+      <span class="relative grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-ab via-av to-ap font-display font-bold text-sm text-white">SS</span>
+      <span class="hidden sm:block font-display font-semibold tracking-tight">Suman Senapati</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-1 text-sm text-mist/70">
+      <li><a href="#" class="px-4 py-2 rounded-full bg-white/[.07] text-mist">Home</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Work</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Case Study</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">About</a></li>
+      <li><a href="#" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Services</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href="#cta" data-magnetic class="btn-shine hidden sm:inline-flex items-center gap-2 rounded-full bg-mist text-ink px-5 py-2.5 text-sm font-semibold">Hire me <i class="fa-solid fa-arrow-right text-xs -rotate-45"></i></a>
+      <button id="menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/5 grid place-items-center" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden glass mx-auto max-w-6xl mt-2 rounded-3xl p-4">
+    <a href="#" class="block px-4 py-3 rounded-xl bg-white/5">Home</a>
+    <a href="#" class="block px-4 py-3 rounded-xl">Work</a>
+    <a href="#" class="block px-4 py-3 rounded-xl">Case Study</a>
+    <a href="#" class="block px-4 py-3 rounded-xl">About</a>
+    <a href="#" class="block px-4 py-3 rounded-xl">Services</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="hero" class="relative h-[860px] md:h-[900px] overflow-hidden">
+  <div class="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
+  <div class="absolute -top-40 -left-40 w-[620px] h-[620px] rounded-full bg-ab/20 blur-[140px]"></div>
+  <div class="absolute top-20 right-[-10%] w-[700px] h-[700px] rounded-full bg-av/20 blur-[160px]"></div>
+  <div class="absolute bottom-[-200px] left-1/3 w-[520px] h-[520px] rounded-full bg-ap/10 blur-[140px]"></div>
+
+  <!-- 3D stage -->
+  <div id="hero-stage" class="absolute right-[-18%] md:right-[-6%] lg:right-0 top-[300px] md:top-[120px] w-[520px] h-[520px] md:w-[720px] md:h-[720px] opacity-60 md:opacity-100">
+    <div class="absolute inset-[18%] rounded-full bg-gradient-to-br from-ab/40 via-av/30 to-ap/30 blur-3xl"></div>
+    <div id="hero-canvas" class="absolute inset-0"></div>
+    <!-- orbit chips -->
+    <div class="hidden lg:block">
+      <div class="floaty absolute top-[18%] left-[6%] glass rounded-2xl px-4 py-3 text-xs" data-depth="18">
+        <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-ab/20 grid place-items-center text-ab"><i class="fa-solid fa-cubes"></i></span><div><div class="font-display font-semibold text-sm">Design Systems</div><div class="text-mist/50">Tokens · Components</div></div></div>
+      </div>
+      <div class="floaty absolute bottom-[22%] left-[2%] glass rounded-2xl px-4 py-3 text-xs [animation-delay:-2s]" data-depth="28">
+        <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-ap/20 grid place-items-center text-ap"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div><div class="font-display font-semibold text-sm">Research-led</div><div class="text-mist/50">Maze · GA4 · Mixpanel</div></div></div>
+      </div>
+      <div class="floaty absolute top-[34%] right-[14%] glass rounded-2xl px-4 py-3 [animation-delay:-4s]" data-depth="12">
+        <div class="font-display font-bold text-2xl grad-text">400+</div>
+        <div class="text-[11px] text-mist/50">screens · one system</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6 pt-40 md:pt-48">
+    <div class="reveal inline-flex items-center gap-3 glass rounded-full pl-1.5 pr-4 py-1.5 text-xs text-mist/80">
+      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/5oYixSfGgiRSrH6XfK5J8AglvWu2%2F72e65f16-4737-40c3-aac6-0cd7ab18d598.png" alt="Suman Senapati" class="w-7 h-7 rounded-full object-cover grayscale contrast-125 ring-2 ring-av/60">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+      Product Design Lead · Open to roles &amp; projects
+    </div>
+    <h1 data-split class="split mt-7 font-display font-semibold tracking-[-0.04em] leading-[0.98] text-[44px] sm:text-6xl lg:text-[88px] max-w-4xl">I design products that turn complexity into <span class="grad-text">clarity.</span></h1>
+    <p class="reveal mt-7 max-w-xl text-base md:text-lg text-mist/65 leading-relaxed [transition-delay:.5s]">8 years shaping SaaS, enterprise, fintech &amp; e-commerce products — from first research question to a ship-ready design system. I lead teams, and I still push pixels.</p>
+    <div class="reveal mt-10 flex flex-wrap items-center gap-4 [transition-delay:.7s]">
+      <a href="#work-reel" data-magnetic data-cursor="big" class="btn-shine group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ab via-av to-ap p-[1px]">
+        <span class="inline-flex items-center gap-3 rounded-full bg-ink/20 px-7 py-4 font-semibold">View selected work <span class="grid place-items-center w-7 h-7 rounded-full bg-white text-ink transition-transform group-hover:rotate-45"><i class="fa-solid fa-arrow-right text-xs -rotate-45"></i></span></span>
+      </a>
+      <a href="#cta" data-magnetic class="inline-flex items-center gap-3 rounded-full border border-mist/15 px-7 py-4 font-medium hover:border-mist/40 hover:bg-white/5 transition"><i class="fa-regular fa-calendar text-av"></i> Book a 20‑min call</a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-10 inset-x-0 z-10">
+    <div class="mx-auto max-w-7xl px-6 flex items-end justify-between">
+      <div class="reveal [transition-delay:.9s] hidden sm:flex items-center gap-6 text-xs text-mist/45 uppercase tracking-[.2em]">
+        <span>Mumbai, IN</span><span class="w-10 h-px bg-mist/20"></span><span>Working globally</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 text-[10px] uppercase tracking-[.3em] text-mist/45">
+        <span class="relative w-6 h-10 rounded-full border border-mist/25"><span class="scrollcue absolute left-1/2 top-2 -ml-[2px] w-1 h-2 rounded-full bg-mist/70"></span></span>
+        Scroll
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="relative border-y border-white/5 bg-panel/40">
+  <div class="mx-auto max-w-7xl px-6 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/5">
+    <div class="reveal py-10 px-4 lg:px-8">
+      <div class="font-display text-5xl lg:text-6xl font-semibold tracking-tight"><span data-count="8">0</span><span class="grad-text">+</span></div>
+      <p class="mt-2 text-sm text-mist/55">Years designing digital products</p>
+    </div>
+    <div class="reveal py-10 px-4 lg:px-8 [transition-delay:.1s]">
+      <div class="font-display text-5xl lg:text-6xl font-semibold tracking-tight"><span data-count="11">0</span></div>
+      <p class="mt-2 text-sm text-mist/55">Well-known brands &amp; organisations</p>
+    </div>
+    <div class="reveal py-10 px-4 lg:px-8 [transition-delay:.2s]">
+      <div class="font-display text-5xl lg:text-6xl font-semibold tracking-tight"><span data-count="650">0</span><span class="grad-text">+</span></div>
+      <p class="mt-2 text-sm text-mist/55">Production screens shipped</p>
+    </div>
+    <div class="reveal py-10 px-4 lg:px-8 [transition-delay:.3s]">
+      <div class="font-display text-5xl lg:text-6xl font-semibold tracking-tight">4–<span data-count="5">0</span></div>
+      <p class="mt-2 text-sm text-mist/55">Designers led per engagement</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="relative py-28 md:py-36 overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10 items-end">
+    <div class="lg:col-span-7">
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">Trusted by</p>
+      <h2 data-split class="split mt-5 font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">Brands that trusted me with their <span class="grad-text">product.</span></h2>
+    </div>
+    <div class="lg:col-span-5 reveal">
+      <div class="glass gborder rounded-3xl p-6 flex items-center gap-6">
+        <div class="font-display text-7xl md:text-8xl font-bold grad-text leading-none" data-count="11">0</div>
+        <p class="text-sm text-mist/60 leading-relaxed">well-known companies &amp; public institutions across <span class="text-mist">8 industries</span> — from luxury commerce to government security.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-20 [perspective:1200px]">
+    <div class="[transform:rotateX(18deg)_rotateZ(-3deg)] origin-center space-y-5">
+      <div class="marquee-wrap relative [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+        <div class="marquee flex gap-5" id="marquee-a"></div>
+      </div>
+      <div class="marquee-wrap relative [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+        <div class="marquee rev flex gap-5" id="marquee-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal mx-auto max-w-7xl px-6 mt-16 flex flex-wrap justify-center gap-3 text-sm">
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-landmark mr-2 text-ab"></i>Government &amp; Public</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-building-columns mr-2 text-av"></i>Banking &amp; Fintech</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-diagram-project mr-2 text-ap"></i>Enterprise ERP</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-users mr-2 text-ab"></i>HR Tech</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-gem mr-2 text-av"></i>Luxury Commerce</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-mountain-sun mr-2 text-ap"></i>Travel</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-truck-fast mr-2 text-ab"></i>Fleet &amp; IoT</span>
+    <span class="px-4 py-2 rounded-full border border-white/10 text-mist/70"><i class="fa-solid fa-burger mr-2 text-av"></i>Food Delivery</span>
+  </div>
+</section>
+
+<!-- VALUE BENTO -->
+<section id="value" class="relative py-28 md:py-36">
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-av/40 to-transparent"></div>
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <p class="reveal text-xs uppercase tracking-[.3em] text-ab">Why hire me</p>
+        <h2 data-split class="split mt-5 font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] max-w-3xl">What lands on <span class="grad-text">your table.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-mist/60">Not just screens. A clear rationale, a system your engineers love, and a product your users understand on day one.</p>
+    </div>
+
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-6 gap-5 [perspective:1400px]">
+      <!-- 1 -->
+      <article id="v-pipeline" data-tilt class="reveal tilt spot gborder glass relative md:col-span-4 rounded-[28px] p-8 overflow-hidden min-h-[320px]">
+        <div class="tilt-in">
+          <span class="text-xs font-display text-mist/40">01</span>
+          <h3 class="mt-3 font-display text-2xl md:text-3xl font-semibold tracking-tight max-w-md">From ambiguity to a shippable system</h3>
+          <p class="mt-3 text-mist/60 max-w-md">I own the whole arc — requirement gathering, research, IA, flows, prototypes, hi-fi UI and the design system that keeps it consistent.</p>
+        </div>
+        <div class="mt-10 flex items-center gap-2 md:gap-3 text-[11px] md:text-xs font-medium overflow-x-auto pb-2">
+          <span class="shrink-0 px-3 py-2 rounded-xl bg-white/5 border border-white/10">Research</span><i class="fa-solid fa-chevron-right text-mist/30 text-[10px]"></i>
+          <span class="shrink-0 px-3 py-2 rounded-xl bg-white/5 border border-white/10">IA</span><i class="fa-solid fa-chevron-right text-mist/30 text-[10px]"></i>
+          <span class="shrink-0 px-3 py-2 rounded-xl bg-white/5 border border-white/10">Flows</span><i class="fa-solid fa-chevron-right text-mist/30 text-[10px]"></i>
+          <span class="shrink-0 px-3 py-2 rounded-xl bg-white/5 border border-white/10">Prototype</span><i class="fa-solid fa-chevron-right text-mist/30 text-[10px]"></i>
+          <span class="shrink-0 px-3 py-2 rounded-xl bg-gradient-to-r from-ab to-av text-white shadow-lg shadow-av/30">Ship</span>
+        </div>
+        <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full border border-av/20 spin-slow"><span class="absolute top-0 left-1/2 w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-ap shadow-[0_0_20px_#F472B6]"></span></div>
+      </article>
+      <!-- 2 -->
+      <article id="v-system" data-tilt class="reveal tilt spot gborder glass relative md:col-span-2 rounded-[28px] p-8 overflow-hidden [transition-delay:.1s]">
+        <div class="tilt-in">
+          <span class="text-xs font-display text-mist/40">02</span>
+          <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight">Systems that scale</h3>
+          <p class="mt-3 text-mist/60 text-sm">400+ screens, one coherent language. Reusable components, tokens and guidelines.</p>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-2">
+          <span class="h-10 rounded-lg bg-ab/80"></span><span class="h-10 rounded-lg bg-av/80"></span><span class="h-10 rounded-lg bg-ap/80"></span>
+          <span class="h-10 rounded-lg border border-white/10 grid place-items-center text-xs font-display">Aa</span><span class="h-10 rounded-lg bg-white/5 grid place-items-center"><i class="fa-solid fa-toggle-on text-av"></i></span><span class="h-10 rounded-lg bg-white/5 grid place-items-center"><i class="fa-regular fa-square-check text-ab"></i></span>
+        </div>
+      </article>
+      <!-- 3 -->
+      <article id="v-research" data-tilt class="reveal tilt spot gborder glass relative md:col-span-2 rounded-[28px] p-8 overflow-hidden">
+        <div class="tilt-in">
+          <span class="text-xs font-display text-mist/40">03</span>
+          <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight">Evidence over opinion</h3>
+          <p class="mt-3 text-mist/60 text-sm">Usability tests, A/B tests and behavioural analytics validate every major decision.</p>
+        </div>
+        <div class="mt-8 flex items-end gap-2 h-20" aria-hidden="true">
+          <span class="flex-1 rounded-t-md bg-white/10 h-[35%]"></span><span class="flex-1 rounded-t-md bg-white/10 h-[50%]"></span><span class="flex-1 rounded-t-md bg-white/10 h-[42%]"></span><span class="flex-1 rounded-t-md bg-white/10 h-[64%]"></span><span class="flex-1 rounded-t-md bg-gradient-to-t from-av to-ap h-[92%]"></span>
+        </div>
+      </article>
+      <!-- 4 -->
+      <article id="v-lead" data-tilt class="reveal tilt spot gborder glass relative md:col-span-2 rounded-[28px] p-8 overflow-hidden [transition-delay:.1s]">
+        <div class="tilt-in">
+          <span class="text-xs font-display text-mist/40">04</span>
+          <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight">A lead who multiplies</h3>
+          <p class="mt-3 text-mist/60 text-sm">I guide 4–5 designers through reviews, mentoring and clear ownership — quality scales with the team.</p>
+        </div>
+        <div class="mt-8 flex -space-x-3">
+          <span class="w-11 h-11 rounded-full ring-2 ring-ink bg-gradient-to-br from-ab to-av grid place-items-center font-display text-sm">SS</span>
+          <span class="w-11 h-11 rounded-full ring-2 ring-ink bg-panel border border-white/10 grid place-items-center"><i class="fa-solid fa-pen-nib text-xs text-mist/60"></i></span>
+          <span class="w-11 h-11 rounded-full ring-2 ring-ink bg-panel border border-white/10 grid place-items-center"><i class="fa-solid fa-vector-square text-xs text-mist/60"></i></span>
+          <span class="w-11 h-11 rounded-full ring-2 ring-ink bg-panel border border-white/10 grid place-items-center"><i class="fa-solid fa-flask text-xs text-mist/60"></i></span>
+          <span class="w-11 h-11 rounded-full ring-2 ring-ink bg-panel border border-white/10 grid place-items-center text-xs text-mist/60">+1</span>
+        </div>
+      </article>
+      <!-- 5 -->
+      <article id="v-handoff" data-tilt class="reveal tilt spot gborder glass relative md:col-span-2 rounded-[28px] p-8 overflow-hidden [transition-delay:.2s]">
+        <div class="tilt-in">
+          <span class="text-xs font-display text-mist/40">05</span>
+          <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight">Dev-ready handoff</h3>
+          <p class="mt-3 text-mist/60 text-sm">Annotated flows, states and specs, so engineering builds what was designed.</p>
+        </div>
+        <pre class="mt-8 text-[11px] leading-5 font-mono rounded-xl bg-ink/70 border border-white/5 p-4 text-mist/60 overflow-hidden"><span class="text-av">button</span>.primary {
+  radius: <span class="text-ap">var(--r-full)</span>;
+  states: <span class="text-ab">[hover, focus, busy]</span>;
+}</pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK REEL -->
+<section id="work-reel" class="relative">
+  <div id="reel-outer" class="relative">
+    <div id="reel-sticky" class="relative overflow-hidden py-24 lg:py-0 flex flex-col justify-center">
+      <div class="absolute top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-av/10 blur-[150px] pointer-events-none"></div>
+      <div class="mx-auto w-full max-w-7xl px-6 flex items-end justify-between gap-6">
+        <div>
+          <p class="reveal text-xs uppercase tracking-[.3em] text-ap">Selected work · 06</p>
+          <h2 data-split class="split mt-4 font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em]">Case studies that <span class="grad-text">shipped.</span></h2>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+          <div class="w-40 h-[2px] bg-white/10 rounded overflow-hidden"><div id="reel-bar" class="h-full w-[16%] bg-gradient-to-r from-ab to-ap"></div></div>
+          <span id="reel-count" class="font-display text-sm text-mist/60 tabular-nums">01 / 06</span>
+        </div>
+      </div>
+
+      <div id="reel-track" class="mt-12 flex gap-6 px-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] overflow-x-auto snap-x snap-mandatory pb-6 [scrollbar-width:none] will-change-transform">
+        <!-- card -->
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_369398011d_9bd9dd5908127a7d.png" alt="Ampersand ERP dashboard" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Enterprise ERP</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">01</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">Ampersand</h3><p class="mt-1 text-sm text-mist/55">Unifying daily operations into one scalable platform.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-ab/15 text-ab">400+ screens</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">7 months</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Team lead</span></div>
+        </a>
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a6d03a2110_d18ba9b10a03f2e1.png" alt="Ensurity surveillance platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">GovTech · Security</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">02</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">Ensurity</h3><p class="mt-1 text-sm text-mist/55">Real-time surveillance for law enforcement &amp; judiciary.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-av/15 text-av">Web + Mobile</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Role-based access</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Geofencing</span></div>
+        </a>
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_0428afe978_bbaf8c18e0d94636.png" alt="SwissTours travel platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Travel</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">03</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">SwissTours</h3><p class="mt-1 text-sm text-mist/55">A content-rich travel product made clear and bookable.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-ap/15 text-ap">150+ screens</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">7–8 journeys</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">End-to-end</span></div>
+        </a>
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a6324e60d8_02107cc5299ab032.png" alt="Waadaa luxury e-commerce" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Luxury E‑commerce</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">04</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">Waadaa</h3><p class="mt-1 text-sm text-mist/55">Premium positioning translated into a refined storefront.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-ab/15 text-ab">Visual language</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Interaction principles</span></div>
+        </a>
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_e784c45b5e_23932b29c06a7d10.png" alt="Alsudias fleet driver app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Fleet · IoT</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">05</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">Alsudias</h3><p class="mt-1 text-sm text-mist/55">A driver app built for high-motion, high-attention moments.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-av/15 text-av">Mobile</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Low cognitive load</span></div>
+        </a>
+        <a href="#" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
+          <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b9afd3e947_af56b3c05095b436.png" alt="Food911 ordering app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
+            <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Food Delivery</span>
+            <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">06</span>
+          </div>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div><h3 class="font-display text-2xl font-semibold">Food911</h3><p class="mt-1 text-sm text-mist/55">One cart for raw groceries to ready meals.</p></div>
+            <span class="shrink-0 w-11 h-11 rounded-full border border-white/15 grid place-items-center transition group-hover:bg-mist group-hover:text-ink group-hover:rotate-45"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-ap/15 text-ap">100+ screens</span><span class="px-3 py-1 rounded-full bg-white/5 text-mist/70">Mobile-first</span></div>
+        </a>
+        <!-- end card -->
+        <a href="#" data-cursor="big" class="snap-start shrink-0 w-[70vw] sm:w-[360px] rounded-[32px] border border-dashed border-white/15 grid place-items-center text-center p-10 hover:border-av/60 transition group">
+          <div><span class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-ab via-av to-ap grid place-items-center text-2xl transition group-hover:scale-110"><i class="fa-solid fa-arrow-right -rotate-45"></i></span><p class="mt-6 font-display text-2xl font-semibold">See all work</p><p class="mt-2 text-sm text-mist/50">Filter by industry &amp; platform</p></div>
+        </a>
+        <span class="shrink-0 w-6"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="relative py-28 md:py-36">
+  <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-32">
+        <p class="reveal text-xs uppercase tracking-[.3em] text-ab">How I work</p>
+        <h2 data-split class="split mt-5 font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">A process built for <span class="grad-text">predictable</span> quality.</h2>
+        <p class="reveal mt-6 text-mist/60 max-w-md">Every engagement follows the same logic: understand the problem, design the system, prove it with users, then hand off something engineers can build without guessing.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7 relative">
+      <div class="absolute left-[27px] top-2 bottom-2 w-px bg-white/10"></div>
+      <div id="process-line" class="absolute left-[27px] top-2 w-px h-0 bg-gradient-to-b from-ab via-av to-ap"></div>
+      <ol class="space-y-6">
+        <li class="reveal relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">01</span>
+          <div class="glass gborder spot rounded-3xl p-7"><h3 class="font-display text-xl font-semibold">Discover</h3><p class="mt-2 text-mist/60 text-sm">Stakeholder interviews, requirement gathering, user research and analytics to frame the real problem.</p><div class="mt-4 flex flex-wrap gap-2 text-xs text-mist/60"><span class="px-3 py-1 rounded-full bg-white/5">Interviews</span><span class="px-3 py-1 rounded-full bg-white/5">Empathy maps</span><span class="px-3 py-1 rounded-full bg-white/5">GA4 · Mixpanel</span></div></div>
+        </li>
+        <li class="reveal relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">02</span>
+          <div class="glass gborder spot rounded-3xl p-7"><h3 class="font-display text-xl font-semibold">Define</h3><p class="mt-2 text-mist/60 text-sm">Information architecture, user journeys and flows that align user needs with business goals.</p><div class="mt-4 flex flex-wrap gap-2 text-xs text-mist/60"><span class="px-3 py-1 rounded-full bg-white/5">IA</span><span class="px-3 py-1 rounded-full bg-white/5">Journey maps</span><span class="px-3 py-1 rounded-full bg-white/5">Personas</span></div></div>
+        </li>
+        <li class="reveal relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">03</span>
+          <div class="glass gborder spot rounded-3xl p-7"><h3 class="font-display text-xl font-semibold">Design</h3><p class="mt-2 text-mist/60 text-sm">Wireframes to high-fidelity UI, built on a reusable design system from day one.</p><div class="mt-4 flex flex-wrap gap-2 text-xs text-mist/60"><span class="px-3 py-1 rounded-full bg-white/5">Wireframes</span><span class="px-3 py-1 rounded-full bg-white/5">Hi-fi UI</span><span class="px-3 py-1 rounded-full bg-white/5">Design system</span></div></div>
+        </li>
+        <li class="reveal relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">04</span>
+          <div class="glass gborder spot rounded-3xl p-7"><h3 class="font-display text-xl font-semibold">Validate</h3><p class="mt-2 text-mist/60 text-sm">Interactive prototypes, usability testing and A/B tests before a line of production code.</p><div class="mt-4 flex flex-wrap gap-2 text-xs text-mist/60"><span class="px-3 py-1 rounded-full bg-white/5">Maze</span><span class="px-3 py-1 rounded-full bg-white/5">Usability tests</span><span class="px-3 py-1 rounded-full bg-white/5">A/B</span></div></div>
+        </li>
+        <li class="reveal relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-ab via-av to-ap grid place-items-center font-display text-sm">05</span>
+          <div class="glass gborder spot rounded-3xl p-7"><h3 class="font-display text-xl font-semibold">Deliver</h3><p class="mt-2 text-mist/60 text-sm">Dev-ready handoff, design QA and close partnership with engineering until launch.</p><div class="mt-4 flex flex-wrap gap-2 text-xs text-mist/60"><span class="px-3 py-1 rounded-full bg-white/5">Specs</span><span class="px-3 py-1 rounded-full bg-white/5">Design QA</span><span class="px-3 py-1 rounded-full bg-white/5">Iteration</span></div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="relative py-28 md:py-40 overflow-hidden">
+  <div class="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"></div>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full bg-gradient-to-r from-ab/25 via-av/25 to-ap/25 blur-[120px]"></div>
+  <div class="relative mx-auto max-w-5xl px-6 text-center">
+    <p class="reveal text-xs uppercase tracking-[.3em] text-mist/50">Next project</p>
+    <h2 data-split class="split mt-6 font-display text-5xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.045em] leading-[0.95]">Let’s build something people <span class="grad-text">love to use.</span></h2>
+    <p class="reveal mt-8 text-mist/60 max-w-xl mx-auto">Hiring a Product Design Lead, or need a senior designer for your product? I usually reply within 24 hours.</p>
+    <div class="reveal mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button id="copy-email" data-magnetic data-copy="sumansenapati9999@gmail.com" class="btn-shine group inline-flex items-center gap-3 rounded-full bg-mist text-ink pl-6 pr-2 py-2 font-semibold">
+        <span id="copy-label">sumansenapati9999@gmail.com</span>
+        <span class="w-10 h-10 rounded-full bg-ink text-mist grid place-items-center"><i id="copy-icon" class="fa-regular fa-copy"></i></span>
+      </button>
+      <a href="#" data-magnetic class="inline-flex items-center gap-2 rounded-full border border-mist/15 px-6 py-4 hover:bg-white/5 transition"><i class="fa-solid fa-phone text-av"></i> +91 70213 99064</a>
+    </div>
+    <div class="reveal mt-12 flex items-center justify-center gap-3">
+      <a href="https://www.linkedin.com/in/suman-senapati-046b24142/" target="_blank" data-magnetic class="group flex items-center gap-2 glass rounded-full px-5 py-3 text-sm hover:border-ab/50 transition"><i class="fa-brands fa-linkedin-in text-ab"></i> LinkedIn</a>
+      <a href="https://www.fiverr.com/users/sumansenapati/seller_dashboard" target="_blank" data-magnetic class="group flex items-center gap-2 glass rounded-full px-5 py-3 text-sm hover:border-emerald-400/50 transition"><span class="font-display font-bold text-emerald-400">fi</span> Fiverr</a>
+      <a href="https://wellfound.com/u/suman-senapati-1" target="_blank" data-magnetic class="group flex items-center gap-2 glass rounded-full px-5 py-3 text-sm hover:border-ap/50 transition"><i class="fa-solid fa-v text-ap"></i> Wellfound</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="footer" class="relative border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-3 gap-10 items-end">
+    <div>
+      <div class="font-display text-5xl md:text-6xl font-bold tracking-[-0.05em] text-mist/90">Suman<span class="grad-text">.</span></div>
+      <p class="mt-3 text-sm text-mist/50">Product Design Lead · UI/UX · Visual Design</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist/60">
+      <li><a href="#" class="link-u">Work</a></li><li><a href="#" class="link-u">Case Study</a></li><li><a href="#" class="link-u">About</a></li><li><a href="#" class="link-u">Services</a></li>
+    </ul>
+    <div class="md:text-right text-sm text-mist/45">
+      <p>Mumbai, Maharashtra · <span id="local-time">IST</span></p>
+      <p class="mt-1">© 2025 Suman Senapati. Designed with intent.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* Smooth scroll */
+try{if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
+
+/* Brands marquee */
+const brands=[['HR Platform','fa-users','HR Tech'],['SwissTours','fa-mountain-sun','Travel'],['Ampersand','fa-diagram-project','Enterprise ERP'],['Ensurity','fa-shield-halved','GovTech'],['Food911','fa-burger','Food'],['Alsudias','fa-truck-fast','Fleet · IoT'],['Aupe Bank','fa-building-columns','Banking'],['IBUCAP','fa-chart-line','Fintech'],['CandidHR','fa-user-check','Recruitment'],['Waadaa','fa-gem','Luxury'],['Singapore Prison','fa-landmark','Public Sector']];
+const tile=b=>`<div class="group shrink-0 flex items-center gap-4 glass rounded-2xl pl-3 pr-7 py-3 hover:bg-white/10 transition"><span class="w-12 h-12 rounded-xl bg-gradient-to-br from-white/10 to-white/0 border border-white/10 grid place-items-center text-lg text-mist/70 group-hover:text-white group-hover:from-ab group-hover:to-av transition"><i class="fa-solid ${b[1]}"></i></span><div><div class="font-display text-xl font-semibold tracking-tight whitespace-nowrap">${b[0]}</div><div class="text-[11px] uppercase tracking-[.18em] text-mist/40">${b[2]}</div></div></div>`;
+const a=brands.slice(0,6).concat(brands.slice(6)),b=brands.slice(5).concat(brands.slice(0,5));
+document.getElementById('marquee-a').innerHTML=(a.map(tile).join('')).repeat(2);
+document.getElementById('marquee-b').innerHTML=(b.map(tile).join('')).repeat(2);
+
+/* Split text */
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const out=[];let i=0;
+  const wrap=n=>{const o=document.createElement('span');o.className='split-word';const s=document.createElement('span');s.style.transitionDelay=(i++*0.055)+'s';s.appendChild(n);o.appendChild(s);return o};
+  [...el.childNodes].forEach(n=>{
+    if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(' '));else out.push(wrap(document.createTextNode(t)))})}
+    else out.push(wrap(n.cloneNode(true)));
+  });
+  el.innerHTML='';out.forEach(n=>el.appendChild(n));
+});
+
+/* Counters */
+const countUp=el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;if(reduce){el.textContent=end;return}const d=1600,s=performance.now();const step=t=>{const p=Math.min((t-s)/d,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+/* Reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,[data-split],[data-count]').forEach(el=>io.observe(el));
+let touched=false;['mousemove','wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>touched=true,{once:true,passive:true}));
+setTimeout(()=>{if(!touched){document.querySelectorAll('.reveal,[data-split]').forEach(el=>el.classList.add('in'));document.querySelectorAll('[data-count]').forEach(countUp)}},2000);
+
+/* Cursor */
+if(fine&&!reduce){
+  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');let mx=-100,my=-100,rx=-100,ry=-100;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate3d(${mx}px,${my}px,0)`});
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{if(el.dataset.cursor==='big'){ring.classList.add('big');ring.textContent='VIEW'}else ring.classList.add('hov')});
+    el.addEventListener('mouseleave',()=>{ring.classList.remove('big','hov');ring.textContent=''});
+  });
+}
+
+/* Magnetic */
+if(fine&&!reduce)document.querySelectorAll('[data-magnetic]').forEach(el=>{
+  el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;el.style.transform=`translate(${x*.25}px,${y*.35}px)`});
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+
+/* Tilt + spotlight */
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+if(fine&&!reduce)document.querySelectorAll('[data-tilt]').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+
+/* Header + progress */
+const header=document.getElementById('header'),bar=document.getElementById('scroll-progress');let lastY=0;
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%';header.style.transform=(y>lastY&&y>200)?'translateY(-140%)':'';lastY=y;};
+addEventListener('scroll',onScroll,{passive:true});
+document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+
+/* Pinned horizontal reel (only when page actually scrolls in a normal viewport) */
+const outer=document.getElementById('reel-outer'),sticky=document.getElementById('reel-sticky'),track=document.getElementById('reel-track'),rbar=document.getElementById('reel-bar'),rcount=document.getElementById('reel-count');
+const cards=[...document.querySelectorAll('.reel-card')];
+let pinned=false,dist=0,staticView=false;
+setTimeout(()=>{if(!touched){staticView=true;setupPin();reelUpdate()}},2000);
+const setupPin=()=>{
+  const can=innerWidth>=1024&&innerHeight<1300&&!reduce&&!staticView;
+  if(can){pinned=true;track.style.overflow='visible';track.classList.remove('snap-x');dist=Math.max(0,track.scrollWidth-innerWidth);outer.style.height=(dist+innerHeight)+'px';sticky.style.position='sticky';sticky.style.top='0px';sticky.style.height=innerHeight+'px';}
+  else{pinned=false;track.style.overflow='';track.style.transform='';outer.style.height='';sticky.style.position='';sticky.style.height='';}
+};
+const reelUpdate=()=>{
+  let p;
+  if(pinned){const r=outer.getBoundingClientRect();p=Math.min(Math.max(-r.top/(outer.offsetHeight-innerHeight||1),0),1);track.style.transform=`translate3d(${-p*dist}px,0,0)`;}
+  else{p=track.scrollLeft/Math.max(1,track.scrollWidth-track.clientWidth);}
+  const idx=Math.min(cards.length,Math.max(1,Math.round(p*(cards.length-1))+1));
+  rbar.style.width=(16+p*84)+'%';rcount.textContent=String(idx).padStart(2,'0')+' / 06';
+};
+setupPin();reelUpdate();
+addEventListener('resize',()=>{setupPin();reelUpdate()});
+addEventListener('scroll',reelUpdate,{passive:true});track.addEventListener('scroll',reelUpdate,{passive:true});
+
+/* Process progress line */
+const pl=document.getElementById('process-line'),pc=pl.parentElement;
+const procUpdate=()=>{const r=pc.getBoundingClientRect();const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);pl.style.height=(p*(r.height-16))+'px'};
+addEventListener('scroll',procUpdate,{passive:true});procUpdate();
+
+/* Copy email */
+document.getElementById('copy-email').addEventListener('click',async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(btn.dataset.copy)}catch(err){}const l=document.getElementById('copy-label'),i=document.getElementById('copy-icon');l.textContent='Copied — talk soon!';i.className='fa-solid fa-check text-emerald-400';setTimeout(()=>{l.textContent=btn.dataset.copy;i.className='fa-regular fa-copy'},2200)});
+
+/* Local time */
+try{document.getElementById('local-time').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'}catch(e){}
+
+/* Hero chip parallax */
+if(fine&&!reduce){const chips=document.querySelectorAll('[data-depth]');addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;chips.forEach(c=>{const d=+c.dataset.depth;c.style.translate=`${x*d}px ${y*d}px`})})}
+
+/* ===== Three.js aurora blob ===== */
+function auroraBlob(container,opt){
+  if(!window.THREE)return;opt=opt||{};
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));container.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=opt.z||8;
+  const U={uT:{value:0},uAmp:{value:opt.amp||.34},uM:{value:new THREE.Vector2()}};
+  const vs=`uniform float uT;uniform float uAmp;uniform vec2 uM;varying vec3 vN;varying vec3 vV;varying float vD;
+  float h(vec3 p){p=p*1.5+vec3(uM,0.)*.7;return sin(p.x*1.6+uT*.9)*sin(p.y*1.9+uT*1.1)*sin(p.z*1.4+uT*.7)+.45*sin(p.x*3.1-uT*1.3+p.y*2.)*sin(p.z*2.7+uT);}
+  vec3 disp(vec3 p){vec3 n=normalize(p);return p+n*h(n)*uAmp;}
+  void main(){vec3 p=position;vec3 n=normalize(normal);vec3 t=normalize(cross(n,abs(n.y)>.95?vec3(1.,0.,0.):vec3(0.,1.,0.)));vec3 b=normalize(cross(n,t));
+  float e=.012;vec3 q=disp(p);vec3 q1=disp(p+t*e);vec3 q2=disp(p+b*e);vD=h(n);
+  vN=normalize(normalMatrix*normalize(cross(q1-q,q2-q)));vec4 mv=modelViewMatrix*vec4(q,1.);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+  const fs=`uniform float uT;varying vec3 vN;varying vec3 vV;varying float vD;
+  void main(){vec3 n=normalize(vN);vec3 v=normalize(vV);float f=pow(1.-abs(dot(n,v)),2.);
+  vec3 c1=vec3(.23,.51,.96),c2=vec3(.66,.33,.97),c3=vec3(.96,.45,.71);
+  float m=n.y*.5+.5+sin(uT*.35+n.x*2.2)*.25+vD*.15;
+  vec3 base=mix(c1,c2,smoothstep(.1,.6,m));base=mix(base,c3,smoothstep(.6,1.05,m));
+  vec3 col=base*(.12+.75*f)+vec3(.9,.92,1.)*pow(f,6.)*.5;
+  float s=pow(max(dot(reflect(-normalize(vec3(.4,.8,.6)),n),v),0.),28.);col+=s*.45;
+  float s2=pow(max(dot(reflect(-normalize(vec3(-.7,-.3,.5)),n),v),0.),18.);col+=c3*s2*.35;
+  gl_FragColor=vec4(col,1.);}`;
+  const group=new THREE.Group();scene.add(group);
+  const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(opt.r||1.55,72),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs}));group.add(blob);
+  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry((opt.r||1.55)*1.55,2),new THREE.MeshBasicMaterial({color:0x7c8cff,wireframe:true,transparent:true,opacity:.07}));group.add(shell);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry((opt.r||1.55)*1.75,.008,8,240),new THREE.MeshBasicMaterial({color:0xA855F7,transparent:true,opacity:.6}));ring.rotation.x=1.25;ring.rotation.y=.3;group.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry((opt.r||1.55)*2.05,.005,8,240),new THREE.MeshBasicMaterial({color:0x3B82F6,transparent:true,opacity:.4}));ring2.rotation.x=1.6;ring2.rotation.y=-.5;group.add(ring2);
+  const moon=new THREE.Mesh(new THREE.SphereGeometry(.07,24,24),new THREE.MeshBasicMaterial({color:0xF472B6}));group.add(moon);
+  const N=700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3+Math.random()*4,t=Math.random()*Math.PI*2,u=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(u)*Math.cos(t);pos[i*3+1]=r*Math.sin(u)*Math.sin(t);pos[i*3+2]=r*Math.cos(u)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xE6EBF5,size:.022,transparent:true,opacity:.55}));scene.add(pts);
+  const resize=()=>{const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};resize();
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(container);
+  let tx=0,ty=0,cx=0,cy=0,visible=true;
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(container);
+  const clock=new THREE.Clock();
+  (function loop(){requestAnimationFrame(loop);if(!visible)return;const t=clock.getElapsedTime()*(reduce?.2:1);
+    cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;U.uT.value=t;U.uM.value.set(cx,cy);
+    const sp=Math.min(scrollY/900,1);
+    group.rotation.y=t*.12+cx*.9+sp*1.4;group.rotation.x=cy*.6+sp*.4;group.scale.setScalar(1-sp*.18);
+    shell.rotation.y=-t*.06;ring.rotation.z=t*.25;ring2.rotation.z=-t*.15;
+    const a=t*.8,R=(opt.r||1.55)*1.75;moon.position.set(Math.cos(a)*R,Math.sin(a)*R*Math.cos(1.25)*-1,Math.sin(a)*R*Math.sin(1.25));
+    moon.position.applyAxisAngle(new THREE.Vector3(0,1,0),.3);
+    pts.rotation.y=t*.02+cx*.2;pts.rotation.x=cy*.1;
+    renderer.render(scene,cam)})();
+}
+auroraBlob(document.getElementById('hero-canvas'),{r:1.5,z:8.5});
+})();
+</script>
+</body>
+</html>
