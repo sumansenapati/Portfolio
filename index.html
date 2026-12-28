@@ -63,6 +63,54 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .link-u{background:linear-gradient(90deg,#A855F7,#F472B6) left bottom/0 1px no-repeat;transition:background-size .4s}
 .link-u:hover{background-size:100% 1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none;filter:none}.split-word>span{transform:none}}
+
+/* Layered atmospheric background gradients & depth refinement */
+:root{--bg-g1:rgba(59,130,246,.11);--bg-g2:rgba(147,51,234,.095);--bg-g3:rgba(244,114,182,.055)}
+body{
+  background-color:#04070D;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 16% 6%, var(--bg-g1), transparent 62%),
+    radial-gradient(ellipse 80% 50% at 86% 24%, var(--bg-g2), transparent 60%),
+    radial-gradient(ellipse 85% 55% at 50% 62%, var(--bg-g1), transparent 64%),
+    radial-gradient(ellipse 75% 50% at 82% 88%, var(--bg-g3), transparent 60%),
+    linear-gradient(180deg, #04070D 0%, #070C17 34%, #060914 68%, #04070D 100%);
+  background-attachment:fixed;
+}
+@media (max-width:768px),(hover:none){body{background-attachment:scroll}}
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(11,18,32,.36));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 16px 40px -24px rgba(0,0,0,.65);
+}
+.reel-card,.w-card{
+  background:linear-gradient(165deg,rgba(255,255,255,.065) 0%,rgba(11,18,32,.55) 55%,rgba(6,10,20,.72) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px -26px rgba(0,0,0,.78);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease, border-color .5s ease;
+}
+.reel-card:hover,.w-card:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 32px 72px -24px rgba(0,0,0,.88), 0 0 42px -18px var(--bg-g2);
+}
+#stats,#nda,#principles{
+  background:linear-gradient(90deg, rgba(11,18,32,.25) 0%, rgba(16,24,42,.58) 50%, rgba(11,18,32,.25) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(255,255,255,.04);
+}
+#brands,#value,#process,#experience,#services,#faq{
+  background:radial-gradient(ellipse 68% 48% at 50% 50%, var(--bg-g2), transparent 72%);
+}
+#work-reel,#work-list,#cs-body,#manifesto,#audience{
+  background:radial-gradient(ellipse 72% 52% at 22% 40%, var(--bg-g1), transparent 70%),
+             radial-gradient(ellipse 62% 48% at 82% 72%, var(--bg-g3), transparent 70%);
+}
+#cta,#contact{
+  background:radial-gradient(ellipse 70% 60% at 50% 50%, var(--bg-g2), transparent 70%),
+             linear-gradient(180deg, transparent 0%, rgba(11,18,32,.42) 55%, rgba(6,10,19,.72) 100%);
+}
+#footer{
+  background:linear-gradient(180deg, rgba(11,18,32,.32) 0%, rgba(4,7,13,.88) 100%);
+}
+#hero-shot{
+  background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(11,18,32,.52));
+  box-shadow:0 36px 90px -28px rgba(0,0,0,.85), 0 0 80px -30px var(--bg-g1);
+}
 </style>
 </head>
 <body class="overflow-x-hidden">
@@ -129,7 +177,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 
   <div class="relative z-10 mx-auto max-w-7xl px-6 pt-40 md:pt-48">
     <div class="reveal inline-flex items-center gap-3 glass rounded-full pl-1.5 pr-4 py-1.5 text-xs text-mist/80">
-      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/5oYixSfGgiRSrH6XfK5J8AglvWu2%2F72e65f16-4737-40c3-aac6-0cd7ab18d598.png" alt="Suman Senapati" class="w-7 h-7 rounded-full object-cover grayscale contrast-125 ring-2 ring-av/60">
+      <img src="./assets/images/suman-portrait.jpg" alt="Suman Senapati" class="w-7 h-7 rounded-full object-cover grayscale contrast-125 ring-2 ring-av/60">
       <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
       Product Design Lead · Open to roles &amp; projects
     </div>
@@ -319,7 +367,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         <!-- card -->
         <a href="./application/Ampersand_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_369398011d_9bd9dd5908127a7d.png" alt="Ampersand ERP dashboard" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/ampersand-hero.jpg" alt="Ampersand ERP dashboard" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Enterprise ERP</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">01</span>
@@ -332,7 +380,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         </a>
         <a href="./application/Ensurity_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a6d03a2110_d18ba9b10a03f2e1.png" alt="Ensurity surveillance platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/ensurity-hero.jpg" alt="Ensurity surveillance platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">GovTech · Security</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">02</span>
@@ -345,7 +393,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         </a>
         <a href="./application/SwissTours_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_0428afe978_bbaf8c18e0d94636.png" alt="SwissTours travel platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/swisstours-hero.jpg" alt="SwissTours travel platform" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Travel</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">03</span>
@@ -358,7 +406,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         </a>
         <a href="./application/Waadaa_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a6324e60d8_02107cc5299ab032.png" alt="Waadaa luxury e-commerce" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/waadaa-hero.jpg" alt="Waadaa luxury e-commerce" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Luxury E‑commerce</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">04</span>
@@ -371,7 +419,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         </a>
         <a href="./application/Alsudias_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_e784c45b5e_23932b29c06a7d10.png" alt="Alsudias fleet driver app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/alsudias-hero.jpg" alt="Alsudias fleet driver app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Fleet · IoT</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">05</span>
@@ -384,7 +432,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
         </a>
         <a href="./application/Food911_Case_Study.html" data-cursor="big" class="reel-card group snap-start shrink-0 w-[85vw] sm:w-[520px] lg:w-[620px] rounded-[32px] glass gborder p-3 block">
           <div class="relative rounded-[24px] overflow-hidden h-[260px] sm:h-[340px] bg-panel">
-            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b9afd3e947_af56b3c05095b436.png" alt="Food911 ordering app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <img src="./assets/images/food911-hero.jpg" alt="Food911 ordering app" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent"></div>
             <span class="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs">Food Delivery</span>
             <span class="absolute top-4 right-4 font-display text-5xl font-bold text-white/10">06</span>
