@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBUCAP — NDA Case Study</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#04070D',panel:'#0B1220',ab:'#3B82F6',av:'#A855F7',ap:'#F472B6',mist:'#E6EBF5'},fontFamily:{display:['Sora','sans-serif'],sans:['"IBM Plex Sans"','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+body{background:#04070D;color:#E6EBF5;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:#A855F7;color:#fff}
+.grad-text{background:linear-gradient(100deg,#60A5FA 0%,#A855F7 45%,#F472B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,235,245,.08)}
+.gborder{position:relative;isolation:isolate}
+.gborder::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(59,130,246,.7),rgba(168,85,247,.15) 40%,rgba(244,114,182,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.3;transition:opacity .5s}
+.gborder:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.spot:hover::after{opacity:1}
+.grid-bg{background-image:linear-gradient(rgba(230,235,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,235,245,.035) 1px,transparent 1px);background-size:64px 64px}
+.js .reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split-word>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
+.split.in .split-word>span{transform:none}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:9999px;transform:translate3d(-100px,-100px,0)}
+#cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#E6EBF5}
+#cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(230,235,245,.35);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:flex;align-items:center;justify-content:center;font:600 10px Sora;letter-spacing:.08em;color:#04070D}
+#cursor-ring.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:linear-gradient(135deg,#3B82F6,#A855F7,#F472B6);border-color:transparent}
+#cursor-ring.hov{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:rgba(168,85,247,.8);background:rgba(168,85,247,.08)}
+@media (hover:none),(pointer:coarse){#cursor-dot,#cursor-ring{display:none}}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.035;mix-blend-mode:overlay}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s}
+.btn-shine:hover::after{left:140%}
+.link-u{background:linear-gradient(90deg,#A855F7,#F472B6) left bottom/0 1px no-repeat;transition:background-size .4s}
+.link-u:hover{background-size:100% 1px}
+.toc-link.active{color:#E6EBF5}
+.toc-link.active .toc-bar{width:28px;background:linear-gradient(90deg,#3B82F6,#F472B6)}
+@keyframes ping2{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.hot-ping{animation:ping2 1.8s cubic-bezier(0,0,.2,1) infinite}
+.hot.open .hot-tip{opacity:1;transform:translateY(0);pointer-events:auto}
+.hot.open .hot-btn{background:#E6EBF5;color:#04070D}
+@media (max-width:639px){.hot-tip{display:none}.hot.open .hot-tip{display:block;position:fixed;inset:auto 1rem 1.5rem 1rem;width:auto;z-index:95}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none;filter:none}.split-word>span{transform:none}}
+/* Layered atmospheric background gradients & depth refinement */
+:root{--bg-g1:rgba(54,53,201,.14);--bg-g2:rgba(59,130,246,.09);--bg-g3:rgba(227,30,36,.055)}
+body{
+  background-color:#04070D;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 16% 6%, var(--bg-g1), transparent 62%),
+    radial-gradient(ellipse 80% 50% at 86% 24%, var(--bg-g2), transparent 60%),
+    radial-gradient(ellipse 85% 55% at 50% 62%, var(--bg-g1), transparent 64%),
+    radial-gradient(ellipse 75% 50% at 82% 88%, var(--bg-g3), transparent 60%),
+    linear-gradient(180deg, #04070D 0%, #070C17 34%, #060914 68%, #04070D 100%);
+  background-attachment:fixed;
+}
+@media (max-width:768px),(hover:none){body{background-attachment:scroll}}
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(11,18,32,.36));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 16px 40px -24px rgba(0,0,0,.65);
+}
+.reel-card,.w-card{
+  background:linear-gradient(165deg,rgba(255,255,255,.065) 0%,rgba(11,18,32,.55) 55%,rgba(6,10,20,.72) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px -26px rgba(0,0,0,.78);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease, border-color .5s ease;
+}
+.reel-card:hover,.w-card:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 32px 72px -24px rgba(0,0,0,.88), 0 0 42px -18px var(--bg-g2);
+}
+#stats,#nda,#principles{
+  background:linear-gradient(90deg, rgba(11,18,32,.25) 0%, rgba(16,24,42,.58) 50%, rgba(11,18,32,.25) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(255,255,255,.04);
+}
+#brands,#value,#process,#experience,#services,#faq{
+  background:radial-gradient(ellipse 68% 48% at 50% 50%, var(--bg-g2), transparent 72%);
+}
+#work-reel,#work-list,#cs-body,#manifesto,#audience{
+  background:radial-gradient(ellipse 72% 52% at 22% 40%, var(--bg-g1), transparent 70%),
+             radial-gradient(ellipse 62% 48% at 82% 72%, var(--bg-g3), transparent 70%);
+}
+#cta,#contact{
+  background:radial-gradient(ellipse 70% 60% at 50% 50%, var(--bg-g2), transparent 70%),
+             linear-gradient(180deg, transparent 0%, rgba(11,18,32,.42) 55%, rgba(6,10,19,.72) 100%);
+}
+#footer{
+  background:linear-gradient(180deg, rgba(11,18,32,.32) 0%, rgba(4,7,13,.88) 100%);
+}
+#hero-shot{
+  background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(11,18,32,.52));
+  box-shadow:0 36px 90px -28px rgba(0,0,0,.85), 0 0 80px -30px var(--bg-g1);
+}
+</style>
+</head>
+<body class="overflow-x-hidden">
+<div id="cursor-dot"></div><div id="cursor-ring"></div>
+<div class="fixed inset-0 noise pointer-events-none z-[90]"></div>
+<div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-[95] bg-gradient-to-r from-ab via-av to-ap"></div>
+
+<header id="header" class="fixed top-4 inset-x-0 z-[80] px-4 transition-transform duration-500">
+  <nav class="glass mx-auto max-w-6xl rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
+    <a href="../index.html" class="flex items-center gap-3" data-magnetic>
+      <span class="relative grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-ab via-av to-ap font-display font-bold text-sm text-white">SS</span>
+      <span class="hidden sm:block font-display font-semibold tracking-tight">Suman Senapati</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-1 text-sm text-mist/70">
+      <li><a href="../index.html" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Home</a></li>
+      <li><a href="./Work.html" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Work</a></li>
+      <li><a href="./IBUCAP_Case_Study.html" class="px-4 py-2 rounded-full bg-white/[.07] text-mist">Case Study</a></li>
+      <li><a href="./About.html" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">About</a></li>
+      <li><a href="./Services.html" class="px-4 py-2 rounded-full hover:text-mist hover:bg-white/5 transition">Services</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href="./Services.html#contact" data-magnetic class="btn-shine hidden sm:inline-flex items-center gap-2 rounded-full bg-mist text-ink px-5 py-2.5 text-sm font-semibold">Hire me <i class="fa-solid fa-arrow-right text-xs -rotate-45"></i></a>
+      <button id="menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/5 grid place-items-center" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden glass mx-auto max-w-6xl mt-2 rounded-3xl p-4">
+    <a href="../index.html" class="block px-4 py-3 rounded-xl">Home</a>
+    <a href="./Work.html" class="block px-4 py-3 rounded-xl">Work</a>
+    <a href="./IBUCAP_Case_Study.html" class="block px-4 py-3 rounded-xl bg-white/5">Case Study</a>
+    <a href="./About.html" class="block px-4 py-3 rounded-xl">About</a>
+    <a href="./Services.html" class="block px-4 py-3 rounded-xl">Services</a>
+  </div>
+</header>
+
+<main id="main">
+<section id="cs-hero" class="relative pt-40 pb-10 overflow-hidden">
+  <div class="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]"></div>
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full bg-gradient-to-r from-ap/25 via-av/20 to-ab/15 blur-[150px]"></div>
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="reveal flex flex-wrap items-center gap-2 text-sm text-mist/50"><a href="./Work.html" class="hover:text-mist transition">Work</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-mist">IBUCAP</span><span class="ml-1 sm:ml-3 px-2.5 py-1 rounded-full bg-ap/15 text-ap text-xs">Fintech</span><span class="px-2.5 py-1 rounded-full border border-white/10 text-mist/70 text-xs"><i class="fa-solid fa-lock mr-1.5 text-av text-[10px]"></i>NDA Overview</span></div>
+    <h1 data-split class="split mt-6 font-display font-semibold tracking-[-0.045em] leading-[0.95] text-5xl sm:text-7xl lg:text-[96px] max-w-5xl">Complex finance, <span class="grad-text">made legible.</span></h1>
+    <p class="reveal mt-7 max-w-2xl text-lg text-mist/60">An NDA-safe summary of my work on IBUCAP, focused on turning dense fintech data and analytical views into calm, scannable decision surfaces. Production interfaces and metrics are available for private walkthroughs on request.</p>
+    <dl class="reveal mt-12 grid grid-cols-2 md:grid-cols-4 gap-px rounded-3xl overflow-hidden bg-white/5 border border-white/5">
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Domain</dt><dd class="mt-2 font-display font-semibold">Fintech</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Disclosure</dt><dd class="mt-2 font-display font-semibold">Under NDA</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Focus</dt><dd class="mt-2 font-display font-semibold">Data Clarity &amp; Flows</dd></div>
+      <div class="bg-ink/80 p-6"><dt class="text-[11px] uppercase tracking-[.2em] text-mist/40">Walkthrough</dt><dd class="mt-2 font-display font-semibold">On request</dd></div>
+    </dl>
+  </div>
+  <div class="relative mx-auto max-w-7xl px-6 mt-16 [perspective:1600px]">
+    <div id="hero-shot" class="relative rounded-[32px] p-2 glass gborder origin-top will-change-transform [transform:rotateX(22deg)_scale(.94)]">
+      <img src="../assets/images/ibucap-hero.jpg" alt="Illustrative redacted concept of the IBUCAP analytics dashboard" class="w-full h-[280px] sm:h-[460px] lg:h-[640px] object-cover rounded-[26px]">
+      <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-ap/30 blur-[60px] -z-10"></div>
+    </div>
+    <p class="mt-4 text-center text-xs text-mist/40"><i class="fa-solid fa-shield-halved mr-1.5 text-av"></i>Illustrative concept visual — actual screens and data views are withheld under NDA and available during live interviews.</p>
+  </div>
+</section>
+
+<div id="cs-body" class="relative mx-auto max-w-7xl px-6 py-24 grid lg:grid-cols-12 gap-12">
+  <aside id="toc" class="hidden lg:block lg:col-span-3">
+    <div class="sticky top-32">
+      <p class="text-[11px] uppercase tracking-[.3em] text-mist/40 mb-5">Chapters</p>
+      <nav class="space-y-3 text-sm text-mist/45">
+        <a href="#overview" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Overview</a>
+        <a href="#challenge" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>The challenge</a>
+        <a href="#scope" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Focus areas</a>
+        <a href="#process" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Approach</a>
+        <a href="#anatomy" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Concept anatomy</a>
+        <a href="#hierarchy" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Data hierarchy</a>
+        <a href="#decisions" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>Design principles</a>
+        <a href="#nda-access" class="toc-link flex items-center gap-3 hover:text-mist transition"><span class="toc-bar h-px w-3 bg-mist/30 transition-all duration-500"></span>NDA walkthrough</a>
+      </nav>
+      <div class="mt-10 glass rounded-2xl p-5">
+        <p class="text-xs text-mist/50">Reading progress</p>
+        <div class="mt-3 h-1 rounded-full bg-white/10 overflow-hidden"><div id="read-bar" class="h-full w-0 bg-gradient-to-r from-ab via-av to-ap"></div></div>
+        <p class="mt-3 text-xs text-mist/40"><i class="fa-solid fa-lock mr-1 text-av"></i>NDA summary</p>
+      </div>
+    </div>
+  </aside>
+
+  <article class="lg:col-span-9 space-y-32">
+    <section id="overview" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ab">01 — Overview</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Turning analytical density into confident decisions.</h2>
+      <p class="reveal mt-6 text-mist/60 text-lg max-w-3xl leading-relaxed">Fintech products often bury insight under competing charts, dense tables, and jargon. This public summary outlines how visual hierarchy, progressive disclosure, and disciplined colour usage help users read trends, allocations, and anomalies quickly.</p>
+      <div class="reveal mt-8 glass rounded-2xl p-5 border border-av/25 flex flex-col sm:flex-row sm:items-center gap-4">
+        <span class="shrink-0 w-10 h-10 rounded-xl bg-av/15 text-av grid place-items-center"><i class="fa-solid fa-lock"></i></span>
+        <p class="text-sm text-mist/65"><span class="text-mist font-semibold">Confidentiality note:</span> IBUCAP product details, financial datasets, live screens, and outcomes remain confidential under NDA.</p>
+      </div>
+    </section>
+
+    <section id="challenge" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">02 — The challenge</p>
+      <h2 data-split class="split mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Signal over <span class="grad-text">visual noise.</span></h2>
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
+        <div class="reveal spot gborder glass relative rounded-3xl p-7"><span class="w-12 h-12 rounded-2xl bg-ab/15 text-ab grid place-items-center"><i class="fa-solid fa-chart-line"></i></span><h3 class="mt-6 font-display text-xl font-semibold">Multi-series reading</h3><p class="mt-2 text-sm text-mist/55">Comparing overlapping trends requires clean legends, contrast, and deliberate spacing.</p></div>
+        <div class="reveal spot gborder glass relative rounded-3xl p-7 [transition-delay:.1s]"><span class="w-12 h-12 rounded-2xl bg-av/15 text-av grid place-items-center"><i class="fa-solid fa-layer-group"></i></span><h3 class="mt-6 font-display text-xl font-semibold">Summary vs. drill-down</h3><p class="mt-2 text-sm text-mist/55">Users want an executive snapshot immediately, with granular records one deliberate click away.</p></div>
+        <div class="reveal spot gborder glass relative rounded-3xl p-7 [transition-delay:.2s]"><span class="w-12 h-12 rounded-2xl bg-ap/15 text-ap grid place-items-center"><i class="fa-solid fa-triangle-exclamation"></i></span><h3 class="mt-6 font-display text-xl font-semibold">Precision &amp; trust</h3><p class="mt-2 text-sm text-mist/55">Ambiguous labels or overly decorative charts undermine credibility in financial workflows.</p></div>
+      </div>
+      <blockquote class="reveal mt-12 border-l-2 border-ap pl-6 font-display text-xl md:text-2xl text-mist/80 max-w-3xl leading-snug">“How might we present complex financial data so users spot what changed — and what needs action — in seconds?”</blockquote>
+    </section>
+
+    <section id="scope" data-chapter class="grid md:grid-cols-5 gap-10">
+      <div class="md:col-span-2">
+        <p class="reveal text-xs uppercase tracking-[.3em] text-ap">03 — Focus areas</p>
+        <h2 class="reveal mt-4 font-display text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight">Built around clarity for data-heavy fintech.</h2>
+      </div>
+      <ul class="md:col-span-3 space-y-3">
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition"><i class="fa-solid fa-chart-pie text-ab mt-1"></i><div><p class="font-semibold">Visual data hierarchy</p><p class="text-sm text-mist/55 mt-1">Pairing primary performance charts with concise supporting allocation and risk cards.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.06s]"><i class="fa-solid fa-table-list text-av mt-1"></i><div><p class="font-semibold">Scannable data tables</p><p class="text-sm text-mist/55 mt-1">Inline sparklines, clear row rhythm, and aligned columns for fast comparison.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.12s]"><i class="fa-solid fa-filter text-ap mt-1"></i><div><p class="font-semibold">Progressive disclosure</p><p class="text-sm text-mist/55 mt-1">Keeping high-level views clean while offering contextual breakdowns on demand.</p></div></li>
+        <li class="reveal glass rounded-2xl p-5 flex gap-4 hover:bg-white/[.07] transition [transition-delay:.18s]"><i class="fa-solid fa-palette text-ab mt-1"></i><div><p class="font-semibold">Disciplined colour system</p><p class="text-sm text-mist/55 mt-1">Distinct, accessible series colours reserved for data meaning rather than decoration.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="process" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ab">04 — Approach</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Structuring complexity step by step.</h2>
+      <div class="mt-12 relative">
+        <div class="hidden md:block absolute top-7 left-0 right-0 h-px bg-white/10"></div>
+        <div id="phase-line" class="hidden md:block absolute top-7 left-0 h-px w-0 bg-gradient-to-r from-ab via-av to-ap transition-all duration-[1.6s]"></div>
+        <ol class="grid md:grid-cols-5 gap-6">
+          <li class="reveal"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">01</span><h3 class="mt-5 font-display font-semibold">Audit</h3><p class="mt-2 text-sm text-mist/55">Cataloguing key metrics, tables, and decision paths.</p></li>
+          <li class="reveal [transition-delay:.1s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">02</span><h3 class="mt-5 font-display font-semibold">Prioritise</h3><p class="mt-2 text-sm text-mist/55">Separating primary signals from secondary context.</p></li>
+          <li class="reveal [transition-delay:.2s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">03</span><h3 class="mt-5 font-display font-semibold">Visualise</h3><p class="mt-2 text-sm text-mist/55">Matching chart types to actual comparison tasks.</p></li>
+          <li class="reveal [transition-delay:.3s]"><span class="relative z-10 w-14 h-14 rounded-2xl glass grid place-items-center font-display text-sm">04</span><h3 class="mt-5 font-display font-semibold">Systemise</h3><p class="mt-2 text-sm text-mist/55">Reusable cards, badges, filters, and row tokens.</p></li>
+          <li class="reveal [transition-delay:.4s]"><span class="relative z-10 w-14 h-14 rounded-2xl bg-gradient-to-br from-ab via-av to-ap grid place-items-center font-display text-sm">05</span><h3 class="mt-5 font-display font-semibold">Refine</h3><p class="mt-2 text-sm text-mist/55">Checking contrast, spacing, and empty/edge states.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="anatomy" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">05 — Concept anatomy</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Analytical overview, illustrated.</h2>
+      <p class="reveal mt-4 text-mist/55">Illustrative layout only — tap the hotspots to inspect the UX logic.</p>
+      <div class="reveal mt-10 relative rounded-[28px] glass gborder p-2">
+        <img src="../assets/images/ibucap-hero.jpg" alt="Illustrative IBUCAP analytics dashboard anatomy" class="w-full h-[320px] md:h-[560px] object-cover rounded-[22px] brightness-75">
+        <div class="hot absolute top-[38%] left-[34%]"><span class="hot-ping absolute inset-0 rounded-full bg-ab/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-ab text-white font-display text-sm font-semibold grid place-items-center transition">1</button><div class="hot-tip absolute left-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Performance comparison</p><p class="mt-1 text-mist/60 text-xs">Distinct line hues and restrained gridlines make multi-series divergence readable at a glance.</p></div></div>
+        <div class="hot absolute top-[30%] right-[22%]"><span class="hot-ping absolute inset-0 rounded-full bg-av/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-av text-white font-display text-sm font-semibold grid place-items-center transition">2</button><div class="hot-tip absolute right-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Allocation snapshot</p><p class="mt-1 text-mist/60 text-xs">Compact ring breakdown paired with an aligned legend keeps composition effortless to parse.</p></div></div>
+        <div class="hot absolute top-[57%] right-[20%]"><span class="hot-ping absolute inset-0 rounded-full bg-ap/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-ap text-white font-display text-sm font-semibold grid place-items-center transition">3</button><div class="hot-tip absolute right-12 top-0 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Segmented breakdown bars</p><p class="mt-1 text-mist/60 text-xs">Horizontal bars communicate proportional exposure and category thresholds rapidly.</p></div></div>
+        <div class="hot absolute top-[79%] left-[38%]"><span class="hot-ping absolute inset-0 rounded-full bg-emerald-400/60"></span><button class="hot-btn relative w-9 h-9 rounded-full bg-emerald-500 text-white font-display text-sm font-semibold grid place-items-center transition">4</button><div class="hot-tip absolute left-12 -top-12 w-64 glass rounded-2xl p-4 text-sm opacity-0 translate-y-2 pointer-events-none transition z-10"><p class="font-display font-semibold">Actionable ledger table</p><p class="mt-1 text-mist/60 text-xs">Inline trend sparklines add context directly inside rows without forcing modal jumps.</p></div></div>
+      </div>
+    </section>
+
+    <section id="hierarchy" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ap">06 — Data hierarchy</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Three zoom levels for financial clarity.</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <div class="reveal glass rounded-3xl p-7"><span class="font-display text-xs uppercase tracking-widest text-ab">Level 01</span><h3 class="mt-3 font-display text-xl font-semibold">Macro trend</h3><p class="mt-2 text-sm text-mist/55">Primary chart answers whether performance is tracking as expected over time.</p></div>
+        <div class="reveal glass rounded-3xl p-7 [transition-delay:.08s]"><span class="font-display text-xs uppercase tracking-widest text-av">Level 02</span><h3 class="mt-3 font-display text-xl font-semibold">Composition</h3><p class="mt-2 text-sm text-mist/55">Allocation and exposure cards explain what drives the overall movement.</p></div>
+        <div class="reveal glass rounded-3xl p-7 [transition-delay:.16s]"><span class="font-display text-xs uppercase tracking-widest text-ap">Level 03</span><h3 class="mt-3 font-display text-xl font-semibold">Line-item detail</h3><p class="mt-2 text-sm text-mist/55">Structured tables with micro-charts support detailed verification and review.</p></div>
+      </div>
+    </section>
+
+    <section id="decisions" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-ab">07 — Design principles</p>
+      <h2 class="reveal mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Designing honest, scannable fintech UI.</h2>
+      <div class="mt-12 space-y-4">
+        <details class="reveal group glass gborder rounded-3xl p-7 open:bg-white/[.06]" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none"><span class="flex items-center gap-4"><span class="font-display text-sm text-mist/40">P1</span><span class="font-display text-xl font-semibold">Pair visuals with exact tabular alignment</span></span><span class="w-10 h-10 rounded-full border border-white/15 grid place-items-center transition group-open:rotate-45"><i class="fa-solid fa-plus"></i></span></summary>
+          <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm"><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-rose-300/80">Problem</p><p class="mt-2 text-mist/70">Charts reveal shape well, while exact comparisons depend on structured rows.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-ab">Approach</p><p class="mt-2 text-mist/70">Anchor charts directly above aligned summary tables and micro-sparklines.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-emerald-300/80">Intent</p><p class="mt-2 text-mist/70">Both instant pattern recognition and rigorous verification.</p></div></div>
+        </details>
+        <details class="reveal group glass gborder rounded-3xl p-7 open:bg-white/[.06]">
+          <summary class="flex items-center justify-between cursor-pointer list-none"><span class="flex items-center gap-4"><span class="font-display text-sm text-mist/40">P2</span><span class="font-display text-xl font-semibold">Low-glare grid rhythm for long sessions</span></span><span class="w-10 h-10 rounded-full border border-white/15 grid place-items-center transition group-open:rotate-45"><i class="fa-solid fa-plus"></i></span></summary>
+          <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm"><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-rose-300/80">Problem</p><p class="mt-2 text-mist/70">Analysts spend extended periods reviewing dense cards and overlapping indicators.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-ab">Approach</p><p class="mt-2 text-mist/70">Subtle panel boundaries and generous internal padding separate modules gently.</p></div><div class="rounded-2xl bg-ink/60 p-5"><p class="text-[11px] uppercase tracking-widest text-emerald-300/80">Intent</p><p class="mt-2 text-mist/70">Sustained readability without visual fatigue.</p></div></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="nda-access" data-chapter>
+      <p class="reveal text-xs uppercase tracking-[.3em] text-av">08 — NDA walkthrough</p>
+      <div class="reveal mt-6 relative overflow-hidden rounded-[32px] p-10 md:p-14 bg-gradient-to-br from-ap/20 via-av/15 to-ab/20 border border-white/10">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full border border-white/10"></div>
+        <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full border border-white/10"></div>
+        <p class="relative text-xs uppercase tracking-[.25em] text-mist/60"><i class="fa-solid fa-lock mr-2 text-av"></i>Full case study on request</p>
+        <h2 class="relative mt-4 font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-tight max-w-3xl">Request a private walkthrough of IBUCAP.</h2>
+        <p class="relative mt-5 text-mist/65 max-w-2xl">Actual interfaces, user flows, and product context are shared only during live conversations due to NDA commitments.</p>
+        <div class="relative mt-8 flex flex-wrap gap-3">
+          <a href="./Services.html#contact" data-magnetic class="btn-shine inline-flex items-center gap-3 rounded-full bg-mist text-ink px-7 py-4 text-sm font-semibold">Request walkthrough <i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+          <a href="./Work.html" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-4 text-sm hover:bg-white/5 transition">Back to all work</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<section id="next" class="relative border-t border-white/5">
+  <a href="./CandidHR_Case_Study.html" data-cursor="big" class="group block relative overflow-hidden">
+    <div class="absolute inset-0"><img src="../assets/images/candidhr-hero.jpg" alt="CandidHR" class="w-full h-full object-cover opacity-25 scale-110 group-hover:scale-100 group-hover:opacity-50 transition duration-[1.4s]"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40"></div>
+    <div class="relative mx-auto max-w-7xl px-6 h-[460px] flex flex-col justify-center">
+      <p class="text-xs uppercase tracking-[.3em] text-mist/50">Next case study · NDA overview</p>
+      <div class="mt-5 flex items-end justify-between gap-6">
+        <h2 class="font-display text-6xl md:text-[120px] font-semibold tracking-[-0.05em] leading-none transition group-hover:translate-x-4 duration-700">CandidHR</h2>
+        <span class="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full bg-mist text-ink grid place-items-center text-2xl transition duration-500 group-hover:rotate-45 group-hover:scale-110"><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+      </div>
+      <p class="mt-4 text-mist/60">Recruitment · Candidate pipeline &amp; hiring UX · Full screens on request</p>
+    </div>
+  </a>
+</section>
+</main>
+
+<footer id="footer" class="relative border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-3 gap-10 items-end">
+    <div><div class="font-display text-5xl md:text-6xl font-bold tracking-[-0.05em] text-mist/90">Suman<span class="grad-text">.</span></div><p class="mt-3 text-sm text-mist/50">Product Design Lead · UI/UX · Visual Design</p></div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist/60"><li><a href="https://www.linkedin.com/in/suman-senapati-046b24142/" target="_blank" class="link-u">LinkedIn</a></li><li><a href="https://www.fiverr.com/users/sumansenapati/seller_dashboard" target="_blank" class="link-u">Fiverr</a></li><li><a href="https://wellfound.com/u/suman-senapati-1" target="_blank" class="link-u">Wellfound</a></li></ul>
+    <div class="md:text-right text-sm text-mist/45"><p>sumansenapati9999@gmail.com</p><p class="mt-1">© 2025 Suman Senapati</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+try{if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
+document.querySelectorAll('[data-split]').forEach(el=>{const out=[];let i=0;const wrap=n=>{const o=document.createElement('span');o.className='split-word';const s=document.createElement('span');s.style.transitionDelay=(i++*0.055)+'s';s.appendChild(n);o.appendChild(s);return o};[...el.childNodes].forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(' '));else out.push(wrap(document.createTextNode(t)))})}else out.push(wrap(n.cloneNode(true)))});el.innerHTML='';out.forEach(n=>el.appendChild(n))});
+const countUp=el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;if(reduce){el.textContent=end;return}const d=1500,s=performance.now();const step=t=>{const p=Math.min((t-s)/d,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const phase=document.getElementById('phase-line');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal,[data-split],[data-count]').forEach(el=>io.observe(el));
+new IntersectionObserver(es=>{if(es[0].isIntersecting)phase.style.width='100%'},{threshold:.3}).observe(document.getElementById('process'));
+let touched=false;['mousemove','wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>touched=true,{once:true,passive:true}));
+setTimeout(()=>{if(!touched){document.querySelectorAll('.reveal,[data-split]').forEach(el=>el.classList.add('in'));document.querySelectorAll('[data-count]').forEach(countUp);phase.style.width='100%'}},2000);
+if(fine&&!reduce){const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');let mx=-100,my=-100,rx=-100,ry=-100;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate3d(${mx}px,${my}px,0)`});(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();document.querySelectorAll('a,button,summary').forEach(el=>{el.addEventListener('mouseenter',()=>{if(el.dataset.cursor==='big'){ring.classList.add('big');ring.textContent='NEXT'}else ring.classList.add('hov')});el.addEventListener('mouseleave',()=>{ring.classList.remove('big','hov');ring.textContent=''})})}
+if(fine&&!reduce)document.querySelectorAll('[data-magnetic]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+document.querySelectorAll('.hot').forEach(h=>h.querySelector('.hot-btn').addEventListener('click',e=>{e.stopPropagation();const was=h.classList.contains('open');document.querySelectorAll('.hot').forEach(x=>x.classList.remove('open'));if(!was)h.classList.add('open')}));
+document.addEventListener('click',()=>document.querySelectorAll('.hot').forEach(x=>x.classList.remove('open')));
+const header=document.getElementById('header'),bar=document.getElementById('scroll-progress'),shot=document.getElementById('hero-shot'),rb=document.getElementById('read-bar'),body=document.getElementById('cs-body');
+const chapters=[...document.querySelectorAll('[data-chapter]')],links=[...document.querySelectorAll('.toc-link')];let lastY=0;
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%';header.style.transform=(y>lastY&&y>200)?'translateY(-140%)':'';lastY=y;
+  if(!reduce){const p=Math.min(y/500,1);shot.style.transform=`rotateX(${22*(1-p)}deg) scale(${.94+.06*p})`}
+  const br=body.getBoundingClientRect();rb.style.width=Math.min(Math.max(-br.top/(br.height-innerHeight),0),1)*100+'%';
+  let act=0;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.4)act=i});links.forEach((l,i)=>l.classList.toggle('active',i===act));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(reduce)shot.style.transform='none';
+})();
+</script>
+</body>
+</html>
